@@ -1,9 +1,11 @@
 "use client";
 
 import { useFrame } from "@react-three/fiber";
-import { useEffect, useMemo, useRef, type MutableRefObject } from "react";
+import { useEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
 import * as THREE from "three";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { zeroTransmission } from "@/lib/studioGl";
 
 export type PointerSpring = { x: number; y: number; tx: number; ty: number };
 
@@ -26,6 +28,7 @@ function makeSuitKit(): SuitKit {
       clearcoat: 0.38,
       clearcoatRoughness: 0.32,
       transmission: 0,
+      envMapIntensity: 1.15,
     }),
     seam: new THREE.MeshStandardMaterial({
       color: "#c5c9d4",
@@ -39,6 +42,7 @@ function makeSuitKit(): SuitKit {
       clearcoat: 0.7,
       clearcoatRoughness: 0.12,
       transmission: 0,
+      envMapIntensity: 1.4,
     }),
     visor: new THREE.MeshPhysicalMaterial({
       color: "#07080c",
@@ -48,6 +52,7 @@ function makeSuitKit(): SuitKit {
       clearcoatRoughness: 0.03,
       transmission: 0,
       reflectivity: 1,
+      envMapIntensity: 1.8,
     }),
     pack: new THREE.MeshPhysicalMaterial({
       color: "#e6e9f0",
@@ -70,28 +75,28 @@ function Helmet({ kit }: { kit: SuitKit }) {
   return (
     <group position={[0, 1.62, 0.02]}>
       <mesh material={kit.suit} scale={[1.04, 1.08, 1.02]}>
-        <sphereGeometry args={[0.34, 36, 28]} />
+        <sphereGeometry args={[0.34, 48, 36]} />
       </mesh>
       <mesh material={kit.suit} position={[0, -0.02, 0.02]} scale={[1.08, 0.72, 1.04]}>
-        <sphereGeometry args={[0.3, 28, 20]} />
+        <sphereGeometry args={[0.3, 36, 28]} />
       </mesh>
       <mesh material={kit.visor} position={[0, 0.02, 0.2]} rotation={[0.18, 0, 0]} scale={[1.02, 0.78, 0.72]}>
-        <sphereGeometry args={[0.27, 32, 22, 0, Math.PI * 2, 0.18, 1.18]} />
+        <sphereGeometry args={[0.27, 48, 32, 0, Math.PI * 2, 0.18, 1.18]} />
       </mesh>
       <mesh material={kit.metal} position={[0, -0.26, 0]} rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[0.2, 0.028, 10, 28]} />
+        <torusGeometry args={[0.2, 0.028, 16, 48]} />
       </mesh>
       <mesh material={kit.metal} position={[-0.33, 0.02, 0.02]} rotation={[0, 0, Math.PI / 2]}>
-        <capsuleGeometry args={[0.07, 0.08, 6, 12]} />
+        <capsuleGeometry args={[0.07, 0.08, 8, 16]} />
       </mesh>
       <mesh material={kit.metal} position={[0.33, 0.02, 0.02]} rotation={[0, 0, Math.PI / 2]}>
-        <capsuleGeometry args={[0.07, 0.08, 6, 12]} />
+        <capsuleGeometry args={[0.07, 0.08, 8, 16]} />
       </mesh>
       <mesh material={kit.cyan} position={[-0.38, 0.04, 0.08]}>
-        <sphereGeometry args={[0.018, 10, 8]} />
+        <sphereGeometry args={[0.018, 12, 10]} />
       </mesh>
       <mesh material={kit.amber} position={[0.38, 0.04, 0.08]}>
-        <sphereGeometry args={[0.018, 10, 8]} />
+        <sphereGeometry args={[0.018, 12, 10]} />
       </mesh>
     </group>
   );
@@ -101,37 +106,37 @@ function Torso({ kit }: { kit: SuitKit }) {
   return (
     <group>
       <mesh material={kit.suit} position={[0, 1.08, 0]} scale={[1.12, 1, 0.86]}>
-        <capsuleGeometry args={[0.28, 0.42, 8, 18]} />
+        <capsuleGeometry args={[0.28, 0.42, 10, 24]} />
       </mesh>
       <mesh material={kit.seam} position={[0, 1.22, 0.2]} rotation={[Math.PI / 2, 0, 0]} scale={[1.08, 0.82, 1]}>
-        <torusGeometry args={[0.22, 0.012, 8, 24]} />
+        <torusGeometry args={[0.22, 0.012, 10, 32]} />
       </mesh>
       <mesh material={kit.seam} position={[0, 1.02, 0.2]} rotation={[Math.PI / 2, 0, 0]} scale={[1.1, 0.84, 1]}>
-        <torusGeometry args={[0.23, 0.01, 8, 24]} />
+        <torusGeometry args={[0.23, 0.01, 10, 32]} />
       </mesh>
       <mesh material={kit.metal} position={[0, 1.12, 0.26]} scale={[1.15, 0.72, 0.42]}>
-        <capsuleGeometry args={[0.09, 0.08, 6, 12]} />
+        <capsuleGeometry args={[0.09, 0.08, 8, 16]} />
       </mesh>
       <mesh material={kit.cyan} position={[-0.05, 1.14, 0.31]}>
-        <sphereGeometry args={[0.016, 10, 8]} />
+        <sphereGeometry args={[0.016, 12, 10]} />
       </mesh>
       <mesh material={kit.amber} position={[0.05, 1.14, 0.31]}>
-        <sphereGeometry args={[0.016, 10, 8]} />
+        <sphereGeometry args={[0.016, 12, 10]} />
       </mesh>
       <mesh material={kit.cyan} position={[0, 1.08, 0.31]}>
-        <sphereGeometry args={[0.012, 8, 8]} />
+        <sphereGeometry args={[0.012, 10, 8]} />
       </mesh>
       <mesh material={kit.pack} position={[0, 1.12, -0.28]} scale={[1.05, 1.12, 0.72]}>
-        <capsuleGeometry args={[0.2, 0.28, 8, 16]} />
+        <capsuleGeometry args={[0.2, 0.28, 10, 20]} />
       </mesh>
       <mesh material={kit.metal} position={[-0.1, 0.86, -0.4]} rotation={[0.4, 0, 0]}>
-        <cylinderGeometry args={[0.035, 0.05, 0.12, 12]} />
+        <cylinderGeometry args={[0.035, 0.05, 0.12, 16]} />
       </mesh>
       <mesh material={kit.metal} position={[0.1, 0.86, -0.4]} rotation={[0.4, 0, 0]}>
-        <cylinderGeometry args={[0.035, 0.05, 0.12, 12]} />
+        <cylinderGeometry args={[0.035, 0.05, 0.12, 16]} />
       </mesh>
       <mesh material={kit.metal} position={[0, 1.38, 0]} rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[0.13, 0.022, 8, 22]} />
+        <torusGeometry args={[0.13, 0.022, 12, 32]} />
       </mesh>
     </group>
   );
@@ -143,23 +148,23 @@ function Arm({ kit, side }: { kit: SuitKit; side: -1 | 1 }) {
   return (
     <group position={[side * 0.33, 1.26, 0.04]} rotation={[reach, side * 0.18, side * lift]}>
       <mesh material={kit.suit}>
-        <sphereGeometry args={[0.11, 16, 12]} />
+        <sphereGeometry args={[0.11, 20, 16]} />
       </mesh>
       <mesh material={kit.suit} position={[side * 0.04, -0.2, 0.02]}>
-        <capsuleGeometry args={[0.075, 0.22, 6, 12]} />
+        <capsuleGeometry args={[0.075, 0.22, 8, 16]} />
       </mesh>
       <mesh material={kit.suit} position={[side * 0.05, -0.38, 0.04]}>
-        <sphereGeometry args={[0.07, 12, 10]} />
+        <sphereGeometry args={[0.07, 16, 12]} />
       </mesh>
       <group position={[side * 0.05, -0.4, 0.04]} rotation={[side === -1 ? -0.55 : -0.38, 0, side * 0.18]}>
         <mesh material={kit.suit} position={[0, -0.16, 0.02]}>
-          <capsuleGeometry args={[0.065, 0.2, 6, 12]} />
+          <capsuleGeometry args={[0.065, 0.2, 8, 16]} />
         </mesh>
         <mesh material={kit.metal} position={[0, -0.3, 0.03]} rotation={[Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[0.062, 0.014, 8, 16]} />
+          <torusGeometry args={[0.062, 0.014, 10, 24]} />
         </mesh>
         <mesh material={kit.suit} position={[0, -0.4, 0.05]} scale={[1.05, 0.82, 1.15]}>
-          <sphereGeometry args={[0.075, 14, 12]} />
+          <sphereGeometry args={[0.075, 16, 14]} />
         </mesh>
       </group>
     </group>
@@ -171,30 +176,131 @@ function Leg({ kit, side }: { kit: SuitKit; side: -1 | 1 }) {
   return (
     <group position={[side * 0.14, 0.78, 0]} rotation={[bend, 0, side * 0.1]}>
       <mesh material={kit.suit}>
-        <sphereGeometry args={[0.1, 14, 12]} />
+        <sphereGeometry args={[0.1, 16, 14]} />
       </mesh>
       <mesh material={kit.suit} position={[0, -0.22, 0.02]}>
-        <capsuleGeometry args={[0.09, 0.26, 6, 12]} />
+        <capsuleGeometry args={[0.09, 0.26, 8, 16]} />
       </mesh>
       <mesh material={kit.suit} position={[0, -0.42, 0.06]}>
-        <sphereGeometry args={[0.078, 12, 10]} />
+        <sphereGeometry args={[0.078, 16, 12]} />
       </mesh>
       <group position={[0, -0.42, 0.06]} rotation={[0.72, 0, 0]}>
         <mesh material={kit.suit} position={[0, -0.18, 0.02]}>
-          <capsuleGeometry args={[0.078, 0.22, 6, 12]} />
+          <capsuleGeometry args={[0.078, 0.22, 8, 16]} />
         </mesh>
         <mesh material={kit.suit} position={[0, -0.36, 0.1]} rotation={[0.7, 0, 0]} scale={[1.05, 1, 1.2]}>
-          <capsuleGeometry args={[0.085, 0.12, 6, 12]} />
+          <capsuleGeometry args={[0.085, 0.12, 8, 16]} />
         </mesh>
         <mesh material={kit.seam} position={[0, -0.32, 0.06]} rotation={[Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[0.078, 0.012, 8, 16]} />
+          <torusGeometry args={[0.078, 0.012, 10, 24]} />
         </mesh>
         <mesh material={kit.seam} position={[0, -0.38, 0.12]} rotation={[Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[0.082, 0.01, 8, 16]} />
+          <torusGeometry args={[0.082, 0.01, 10, 24]} />
         </mesh>
       </group>
     </group>
   );
+}
+
+function FallbackAstronaut() {
+  const kit = useMemo(() => makeSuitKit(), []);
+  useEffect(() => () => disposeKit(kit), [kit]);
+  return (
+    <group>
+      <Helmet kit={kit} />
+      <Torso kit={kit} />
+      <Arm kit={kit} side={-1} />
+      <Arm kit={kit} side={1} />
+      <Leg kit={kit} side={-1} />
+      <Leg kit={kit} side={1} />
+    </group>
+  );
+}
+
+function dressGltf(root: THREE.Object3D) {
+  root.traverse((object) => {
+    const mesh = object as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    mesh.castShadow = false;
+    mesh.receiveShadow = false;
+    const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+    materials.forEach((material) => {
+      if (!material) return;
+      zeroTransmission(material);
+      const standard = material as THREE.MeshStandardMaterial;
+      if (standard.isMeshStandardMaterial) {
+        standard.envMapIntensity = 1.45;
+        standard.roughness = Math.min(standard.roughness ?? 0.55, 0.62);
+        standard.metalness = Math.max(standard.metalness ?? 0.12, 0.18);
+        if (standard.map) standard.map.colorSpace = THREE.SRGBColorSpace;
+        standard.needsUpdate = true;
+      }
+    });
+  });
+}
+
+function fitAstronaut(root: THREE.Object3D) {
+  const box = new THREE.Box3().setFromObject(root);
+  const size = box.getSize(new THREE.Vector3());
+  const center = box.getCenter(new THREE.Vector3());
+  const height = Math.max(size.y, 0.001);
+  const scale = 3.15 / height;
+  root.scale.setScalar(scale);
+  root.position.set(-center.x * scale, -center.y * scale + 0.12, -center.z * scale);
+}
+
+function GltfAstronaut({ onFail }: { onFail: () => void }) {
+  const [scene, setScene] = useState<THREE.Object3D | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    const loader = new GLTFLoader();
+    const fail = () => {
+      if (!cancelled) onFail();
+    };
+    const timer = window.setTimeout(fail, 20000);
+
+    fetch("/models/astronaut.glb")
+      .then((response) => {
+        if (!response.ok) throw new Error(`astronaut ${response.status}`);
+        return response.arrayBuffer();
+      })
+      .then((buffer) => {
+        if (cancelled) return;
+        loader.parse(
+          buffer,
+          "",
+          (gltf) => {
+            if (cancelled) return;
+            window.clearTimeout(timer);
+            try {
+              const clone = gltf.scene.clone(true);
+              dressGltf(clone);
+              fitAstronaut(clone);
+              setScene(clone);
+            } catch {
+              fail();
+            }
+          },
+          () => {
+            window.clearTimeout(timer);
+            fail();
+          },
+        );
+      })
+      .catch(() => {
+        window.clearTimeout(timer);
+        fail();
+      });
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [onFail]);
+
+  if (!scene) return null;
+  return <primitive object={scene} />;
 }
 
 export function AstronautModel({
@@ -207,9 +313,8 @@ export function AstronautModel({
   scrollRef: MutableRefObject<number>;
 }) {
   const root = useRef<THREE.Group>(null);
-  const kit = useMemo(() => makeSuitKit(), []);
-
-  useEffect(() => () => disposeKit(kit), [kit]);
+  const [failed, setFailed] = useState(false);
+  const onFail = useMemo(() => () => setFailed(true), []);
 
   useFrame(({ clock }, dt) => {
     if (!root.current) return;
@@ -234,12 +339,7 @@ export function AstronautModel({
 
   return (
     <group ref={root} position={[0, 0.18, 0]}>
-      <Helmet kit={kit} />
-      <Torso kit={kit} />
-      <Arm kit={kit} side={-1} />
-      <Arm kit={kit} side={1} />
-      <Leg kit={kit} side={-1} />
-      <Leg kit={kit} side={1} />
+      {failed ? <FallbackAstronaut /> : <GltfAstronaut onFail={onFail} />}
     </group>
   );
 }
@@ -259,9 +359,9 @@ function posed(
 }
 
 export function createHologramAstronautGeometry() {
-  const sphere = new THREE.SphereGeometry(1, 10, 8);
-  const capsule = new THREE.CapsuleGeometry(1, 1, 4, 8);
-  const torus = new THREE.TorusGeometry(1, 0.12, 6, 12);
+  const sphere = new THREE.SphereGeometry(1, 16, 12);
+  const capsule = new THREE.CapsuleGeometry(1, 1, 6, 12);
+  const torus = new THREE.TorusGeometry(1, 0.12, 8, 20);
   const parts = [
     posed(sphere, [0, 1.62, 0.02], [0, 0, 0], [0.35, 0.37, 0.34]),
     posed(sphere, [0, 1.64, 0.22], [0.18, 0, 0], [0.27, 0.2, 0.16]),
@@ -285,7 +385,7 @@ export function createHologramAstronautGeometry() {
   capsule.dispose();
   torus.dispose();
   if (!merged) {
-    return new THREE.SphereGeometry(0.4, 10, 8);
+    return new THREE.SphereGeometry(0.4, 16, 12);
   }
   merged.computeVertexNormals();
   return merged;

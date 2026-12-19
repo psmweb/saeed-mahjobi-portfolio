@@ -1,6 +1,6 @@
 # Saeed Mahjobi — ONE COMMAND
 
-A single-page bilingual portfolio. English reads left to right. Persian reads right to left in Vazirmatn. Native scroll moves through a Lusion-style 3D hero, the 2020→2026 journey, PLAY REEL, featured landing reels, a dark grid tunnel, a cobalt ring flight, and contact.
+A bilingual studio portfolio. English reads left to right. Persian reads right to left in Vazirmatn. Native scroll moves through a Lusion-style 3D hero, the 2020→2026 journey, PLAY REEL, featured landing reels, a mountain-valley astronaut, a volumetric tunnel, and cobalt ribbons. About, projects, case studies, and contact are client-side routes with a loading curtain.
 
 # سعید محجوبی — ONE COMMAND
 
@@ -8,7 +8,7 @@ A single-page bilingual portfolio. English reads left to right. Persian reads ri
 
 ## Summary
 
-ONE COMMAND is the public portfolio of **Saeed Mahjobi** (`سعید محجوبی`). The page is one Next.js route: an obsidian WebGL stage, a glass HUD, and bilingual copy on a 0–52 second clock. English is the default. The navbar switches to Persian immediately and sets `lang` and `dir`.
+ONE COMMAND is the public portfolio of **Saeed Mahjobi** (`سعید محجوبی`). The site is a Next.js App Router SPA with a persistent nav, bilingual copy, and WebGL stages. English is the default. The navbar switches to Persian immediately and sets `lang` and `dir`. Locale stays in `localStorage` across `/`, `/about`, `/projects`, `/projects/[slug]`, and `/contact`.
 
 The five acts:
 

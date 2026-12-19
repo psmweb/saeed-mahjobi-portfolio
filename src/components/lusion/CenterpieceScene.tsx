@@ -5,7 +5,10 @@ import { useEffect, useMemo, useRef, useState, type MutableRefObject } from "rea
 import * as THREE from "three";
 import { AstronautModel, type PointerSpring } from "@/components/lusion/AstronautModel";
 import { MountainTerrain } from "@/components/lusion/MountainTerrain";
+import { SceneErrorBoundary } from "@/components/lusion/SceneErrorBoundary";
+import { StudioEnvironment } from "@/components/lusion/StudioEnvironment";
 import { sectionProgress } from "@/components/lusion/useNativeScroll";
+import { applyStudioRenderer, RETINA_DPR } from "@/lib/studioGl";
 
 function Starfield() {
   const geometry = useMemo(() => {
@@ -23,7 +26,7 @@ function Starfield() {
     return next;
   }, []);
   const material = useMemo(
-    () => new THREE.PointsMaterial({ color: "#dce6ff", size: 0.045, transparent: true, opacity: 0.72, depthWrite: false }),
+    () => new THREE.PointsMaterial({ color: "#e8f0ff", size: 0.05, transparent: true, opacity: 0.82, depthWrite: false }),
     [],
   );
 
@@ -57,25 +60,27 @@ function LandscapeWorld({
     const restZ = narrow ? 9.3 : 8.6;
     const zoom = narrow ? 1.6 : 2.4;
     camera.position.z = THREE.MathUtils.damp(camera.position.z, restZ - progress * zoom, 3.6, dt);
-    camera.position.y = THREE.MathUtils.damp(camera.position.y, (narrow ? 1.72 : 1.35) + progress * 0.16, 3.6, dt);
+    camera.position.y = THREE.MathUtils.damp(camera.position.y, (narrow ? 1.85 : 1.62) + progress * 0.16, 3.6, dt);
     camera.position.x = THREE.MathUtils.damp(camera.position.x, pointer.current.x * 0.28, 3.2, dt);
-    camera.lookAt(pointer.current.x * 0.12, (narrow ? 0.48 : 0.42) + progress * 0.1, 0);
+    camera.lookAt(pointer.current.x * 0.12, (narrow ? 0.22 : 0.18) + progress * 0.1, 0);
     if (fog.current) {
-      fog.current.near = 8 - progress * 1.2;
-      fog.current.far = 42 - progress * 3;
+      fog.current.near = 12 - progress * 1.1;
+      fog.current.far = 48 - progress * 2.4;
     }
     if (rim.current) {
-      rim.current.intensity = 1.35 + progress * 0.45;
+      rim.current.intensity = 1.85 + progress * 0.5;
     }
   });
 
   return (
     <>
-      <fog ref={fog} attach="fog" args={["#070910", 10, 34]} />
-      <hemisphereLight args={["#d5e0f6", "#121826", 1.05]} />
-      <directionalLight position={[-4.2, 6.4, 3.6]} intensity={2.55} color="#f4f7ff" />
-      <directionalLight ref={rim} position={[5.4, 2.2, -3.8]} intensity={1.45} color="#8ea4ff" />
-      <directionalLight position={[0.4, 1.4, 5.2]} intensity={0.55} color="#ffffff" />
+      <StudioEnvironment intensity={1.15} />
+      <fog ref={fog} attach="fog" args={["#10182a", 26, 72]} />
+      <hemisphereLight args={["#e8f0ff", "#1a2740", 1.05]} />
+      <directionalLight position={[-4.2, 6.4, 3.6]} intensity={3.1} color="#f7fbff" />
+      <directionalLight ref={rim} position={[5.4, 2.2, -3.8]} intensity={2.2} color="#5ad8ff" />
+      <directionalLight position={[0.4, 1.4, 5.2]} intensity={0.9} color="#dce8ff" />
+      <pointLight position={[0, 2.4, 2.2]} intensity={10} distance={14} color="#9ad4ff" />
       <Starfield />
       <MountainTerrain />
       <AstronautModel reduced={reduced} pointer={pointer} scrollRef={scroll} />
@@ -110,16 +115,24 @@ export function CenterpieceScene({ active }: { active: boolean }) {
   }, []);
 
   return (
-    <Canvas
-      key={narrow ? "narrow" : "wide"}
-      className="centerpiece-canvas"
-      dpr={[1, 1.5]}
-      frameloop={active && !reduced ? "always" : "demand"}
-      camera={{ fov: narrow ? 46 : 44, near: 0.1, far: 140, position: [0, narrow ? 1.72 : 1.35, narrow ? 9.3 : 8.6] }}
-      gl={{ antialias: true, alpha: false, powerPreference: "high-performance" }}
-      onCreated={({ gl }) => gl.setClearColor("#05060a", 1)}
-    >
-      <LandscapeWorld reduced={reduced || !active} pointer={pointer} narrow={narrow} />
-    </Canvas>
+    <SceneErrorBoundary fallback={<div className="scene-fallback centerpiece-fallback" />}>
+      <Canvas
+        key={narrow ? "narrow" : "wide"}
+        className="centerpiece-canvas"
+        dpr={RETINA_DPR}
+        frameloop={active && !reduced ? "always" : "demand"}
+        camera={{ fov: narrow ? 46 : 44, near: 0.1, far: 140, position: [0, narrow ? 1.85 : 1.62, narrow ? 9.3 : 8.6] }}
+        gl={{
+          antialias: true,
+          alpha: false,
+          powerPreference: "high-performance",
+          toneMapping: THREE.ACESFilmicToneMapping,
+          toneMappingExposure: 1.12,
+        }}
+        onCreated={({ gl }) => applyStudioRenderer(gl, "#05070d", false, 1.14)}
+      >
+        <LandscapeWorld reduced={reduced || !active} pointer={pointer} narrow={narrow} />
+      </Canvas>
+    </SceneErrorBoundary>
   );
 }

@@ -3,11 +3,9 @@
 import { CenterpieceSection } from "@/components/lusion/CenterpieceSection";
 import { HeroSection } from "@/components/lusion/HeroSection";
 import { IdeasTransition } from "@/components/lusion/IdeasTransition";
-import { LusionNav } from "@/components/lusion/LusionNav";
-import { Preloader } from "@/components/lusion/Preloader";
+import { NextPageBand } from "@/components/lusion/NextPageBand";
 import { ReelStage } from "@/components/lusion/ReelStage";
 import { ScrollParallax } from "@/components/lusion/ScrollParallax";
-import { ScrollProgress } from "@/components/lusion/ScrollProgress";
 import {
   CobaltSection,
   ContactSection,
@@ -16,14 +14,13 @@ import {
   TunnelSection,
   WorkSection,
 } from "@/components/lusion/StorySections";
+import { useLanguage } from "@/context/LanguageContext";
 
 export function LusionShell() {
+  const { dictionary } = useLanguage();
   return (
     <>
-      <Preloader />
       <ScrollParallax />
-      <ScrollProgress />
-      <LusionNav />
       <main className="lusion-page">
         <HeroSection />
         <StatementSection />
@@ -35,6 +32,7 @@ export function LusionShell() {
         <CobaltSection />
         <StudioAnchor />
         <ContactSection />
+        <NextPageBand href="/about" title={dictionary.site.contact.nextAbout} />
       </main>
     </>
   );

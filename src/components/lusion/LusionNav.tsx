@@ -1,18 +1,23 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { MagneticPill } from "@/components/lusion/MagneticPill";
+import { TransitionLink, usePageTransition } from "@/components/lusion/PageTransition";
 import { readNavTheme, useNativeScroll, type NavTheme } from "@/components/lusion/useNativeScroll";
 import { useLanguage } from "@/context/LanguageContext";
 import { contact } from "@/data/projects";
 import { resumes } from "@/data/resumes";
 
-function goTo(id: string) {
-  document.getElementById(id)?.scrollIntoView({ block: "start" });
+function routeActive(pathname: string, href: string) {
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
 }
 
 export function LusionNav() {
   const { dictionary, toggleLocale } = useLanguage();
+  const pathname = usePathname();
+  const { navigate } = usePageTransition();
   const [open, setOpen] = useState(false);
   const [theme, setTheme] = useState<NavTheme>("light");
   const [copied, setCopied] = useState(false);
@@ -25,6 +30,11 @@ export function LusionNav() {
     setTheme(readNavTheme());
   }, []);
   useNativeScroll(syncTheme);
+
+  useEffect(() => {
+    setOpen(false);
+    syncTheme();
+  }, [pathname, syncTheme]);
 
   useEffect(() => {
     if (!open) return;
@@ -71,20 +81,17 @@ export function LusionNav() {
     }
   };
 
+  const go = (href: string, label: string) => {
+    setOpen(false);
+    navigate(href, label);
+  };
+
   return (
     <>
       <header className={`lusion-nav theme-${theme} ${open ? "is-open" : ""}`}>
-        <a
-          href="#hero"
-          className="wordmark"
-          onClick={(event) => {
-            event.preventDefault();
-            goTo("hero");
-            setOpen(false);
-          }}
-        >
+        <TransitionLink href="/" className="wordmark" label={nav.home}>
           {nav.wordmark}
-        </a>
+        </TransitionLink>
         <div className="nav-pills">
           <MagneticPill tone="lang" onClick={toggleLocale} aria-label={dictionary.nav.languageToggle}>
             EN / FA
@@ -102,7 +109,7 @@ export function LusionNav() {
               <i />
             </span>
           </button>
-          <MagneticPill tone="talk" onClick={() => goTo("contact")}>
+          <MagneticPill tone="talk" onClick={() => go("/contact", nav.talk)}>
             {nav.talk}
           </MagneticPill>
           <MagneticPill tone="menu" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
@@ -117,41 +124,35 @@ export function LusionNav() {
             <nav className="menu-card menu-card-links">
               <button
                 type="button"
-                className="is-active"
-                onClick={() => {
-                  goTo("hero");
-                  setOpen(false);
-                }}
+                className={routeActive(pathname, "/") ? "is-active" : ""}
+                onClick={() => go("/", nav.home)}
               >
                 {nav.home}
                 <i />
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  goTo("journey");
-                  setOpen(false);
-                }}
+                className={routeActive(pathname, "/about") ? "is-active" : ""}
+                onClick={() => go("/about", nav.journey)}
               >
                 {nav.journey}
+                <i />
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  goTo("work");
-                  setOpen(false);
-                }}
+                className={routeActive(pathname, "/projects") ? "is-active" : ""}
+                onClick={() => go("/projects", nav.projects)}
               >
                 {nav.projects}
+                <i />
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  goTo("contact");
-                  setOpen(false);
-                }}
+                className={routeActive(pathname, "/contact") ? "is-active" : ""}
+                onClick={() => go("/contact", nav.contact)}
               >
                 {nav.contact}
+                <i />
               </button>
             </nav>
             <div className="menu-card menu-card-resume">
