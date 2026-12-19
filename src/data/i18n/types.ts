@@ -194,6 +194,16 @@ export type SiteCopy = {
     playWord: string;
     reelWord: string;
   };
+  ideas: {
+    title: string;
+  };
+  centerpiece: {
+    kicker: string;
+    title: string;
+  };
+  progress: {
+    label: string;
+  };
   work: {
     kicker: string;
     title: string;

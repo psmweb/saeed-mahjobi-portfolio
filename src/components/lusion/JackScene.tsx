@@ -30,6 +30,9 @@ const JACKS: JackSpec[] = [
   { position: [-0.95, -0.9, 0.7], rotation: [0.55, 0.45, 1.3], scale: 0.84, color: "#1A2FFB", spin: 0.2, drift: 0.16 },
   { position: [0.55, -0.15, 1.05], rotation: [0.25, 0.85, 0.4], scale: 0.92, color: "#090A0E", spin: 0.19, drift: 0.13 },
   { position: [-1.7, 0.15, 0.95], rotation: [0.95, 0.35, 0.15], scale: 0.88, color: "#F2F4F8", spin: 0.21, drift: 0.18 },
+  { position: [1.95, 0.55, -0.55], rotation: [0.45, 1.05, 0.35], scale: 0.78, color: "#F2F4F8", spin: 0.17, drift: 0.12 },
+  { position: [-0.75, 1.05, 0.15], rotation: [1.05, 0.25, 0.75], scale: 0.74, color: "#1A2FFB", spin: 0.22, drift: 0.17 },
+  { position: [0.95, -1.05, -0.35], rotation: [0.15, 0.65, 1.05], scale: 0.8, color: "#090A0E", spin: 0.16, drift: 0.11 },
 ];
 
 type PointerSpring = {
@@ -86,10 +89,10 @@ function Jack({
     () =>
       new THREE.MeshPhysicalMaterial({
         color: spec.color,
-        roughness: spec.color === "#090A0E" ? 0.08 : 0.12,
-        metalness: spec.color === "#1A2FFB" ? 0.28 : spec.color === "#090A0E" ? 0.55 : 0.12,
+        roughness: spec.color === "#090A0E" ? 0.06 : 0.1,
+        metalness: spec.color === "#1A2FFB" ? 0.32 : spec.color === "#090A0E" ? 0.58 : 0.14,
         clearcoat: 1,
-        clearcoatRoughness: 0.04,
+        clearcoatRoughness: 0.03,
         iridescence: spec.color === "#F2F4F8" ? 0.18 : 0.05,
         iridescenceIOR: 1.3,
         transmission: 0,
@@ -126,10 +129,12 @@ function Jack({
 function Cluster({
   reduced,
   compact = false,
+  narrow = false,
   pointer,
 }: {
   reduced: boolean;
   compact?: boolean;
+  narrow?: boolean;
   pointer: MutableRefObject<PointerSpring>;
 }) {
   const group = useRef<THREE.Group>(null);
@@ -155,12 +160,13 @@ function Cluster({
     const y = reduced ? 0 : spring.y * 0.26;
     group.current.rotation.y = damp(group.current.rotation.y, x + progress * 0.9, 3.4, dt);
     group.current.rotation.x = damp(group.current.rotation.x, -y + progress * 0.28, 3.4, dt);
-    const scale = compact ? 0.78 : 1.18 - progress * 0.16;
+    const scale = compact ? 0.78 : narrow ? 0.68 : 1.18 - progress * 0.16;
     group.current.scale.setScalar(damp(group.current.scale.x, scale, 3.2, dt));
     group.current.position.y = damp(group.current.position.y, compact ? 0 : progress * 0.42, 3.2, dt);
     group.current.position.x = damp(group.current.position.x, reduced ? 0 : spring.x * 0.22, 3.6, dt);
     if (!compact) {
-      camera.position.z = damp(camera.position.z, 6.15 + progress * 0.9, 3.4, dt);
+      const restZ = narrow ? 12.2 : 6.15;
+      camera.position.z = damp(camera.position.z, restZ + progress * 0.9, 3.4, dt);
       camera.position.y = damp(camera.position.y, 0.1 - progress * 0.25 + spring.y * 0.08, 3.4, dt);
       camera.position.x = damp(camera.position.x, spring.x * 0.12, 3.4, dt);
       camera.lookAt(0, 0, 0);
@@ -210,10 +216,10 @@ export function JackScene({ active, compact = false }: { active: boolean; compac
       dpr={[1, 1.5]}
       frameloop={active && !reduced ? "always" : "demand"}
       camera={{
-        fov: compact ? 42 : narrow ? 46 : 36,
+        fov: compact ? 42 : narrow ? 42 : 36,
         near: 0.1,
         far: 40,
-        position: [0, 0.05, compact ? 6.2 : narrow ? 8.4 : 6.15],
+        position: [0, 0.05, compact ? 6.2 : narrow ? 12.2 : 6.15],
       }}
       gl={{
         antialias: true,
@@ -222,13 +228,13 @@ export function JackScene({ active, compact = false }: { active: boolean; compac
         toneMapping: THREE.ACESFilmicToneMapping,
         toneMappingExposure: 1.08,
       }}
-      onCreated={({ gl }) => gl.setClearColor(compact ? "#000000" : "#14161D", compact ? 0 : 1)}
+      onCreated={({ gl }) => gl.setClearColor(compact ? "#000000" : "#3a3d46", compact ? 0 : 1)}
     >
       <hemisphereLight args={["#f4f6ff", "#1a1d28", 1.05]} />
       <directionalLight position={[-4.5, 6, 5]} intensity={2.4} color="#ffffff" />
       <directionalLight position={[5, -1.5, 3]} intensity={0.7} color="#9eb0ff" />
       <directionalLight position={[0, 2, -4]} intensity={0.45} color="#ffffff" />
-      <Cluster reduced={reduced || !active} compact={compact} pointer={pointer} />
+      <Cluster reduced={reduced || !active} compact={compact} narrow={narrow} pointer={pointer} />
     </Canvas>
   );
 }
