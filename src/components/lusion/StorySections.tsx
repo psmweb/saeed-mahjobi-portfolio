@@ -2,16 +2,16 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-import { CaseDrawer } from "@/components/lusion/CaseDrawer";
 import { LandingReel } from "@/components/lusion/LandingReel";
 import { LineReveal } from "@/components/lusion/LineReveal";
 import { MagneticPill } from "@/components/lusion/MagneticPill";
+import { TransitionLink, usePageTransition } from "@/components/lusion/PageTransition";
 import { SplitReveal } from "@/components/lusion/SplitLetters";
 import { useNativeScroll, sectionProgress } from "@/components/lusion/useNativeScroll";
 import { useLanguage } from "@/context/LanguageContext";
-import { archiveProjects, featuredProjects, type FeaturedProject } from "@/data/featured";
+import { featuredSlug } from "@/data/caseStudies";
+import { archiveProjects, featuredProjects } from "@/data/featured";
 import { contact } from "@/data/projects";
-import { resumes } from "@/data/resumes";
 
 const TunnelScene = dynamic(() => import("./TunnelScene").then((mod) => mod.TunnelScene), {
   ssr: false,
@@ -25,6 +25,7 @@ const CobaltScene = dynamic(() => import("./CobaltScene").then((mod) => mod.Coba
 
 export function StatementSection() {
   const { dictionary } = useLanguage();
+  const { navigate } = usePageTransition();
   const journey = dictionary.site.journey;
   return (
     <section id="journey" className="statement-lusion">
@@ -32,10 +33,7 @@ export function StatementSection() {
         <LineReveal as="h2">{journey.title}</LineReveal>
         <div>
           <p className="lead">{journey.lead}</p>
-          <MagneticPill
-            tone="light"
-            onClick={() => document.getElementById("studio")?.scrollIntoView({ block: "start" })}
-          >
+          <MagneticPill tone="light" onClick={() => navigate("/about", journey.approach)}>
             {journey.approach}
           </MagneticPill>
         </div>
@@ -57,8 +55,8 @@ export function StatementSection() {
 
 export function WorkSection() {
   const { dictionary } = useLanguage();
+  const { navigate } = usePageTransition();
   const work = dictionary.site.work;
-  const [open, setOpen] = useState<FeaturedProject | null>(null);
 
   return (
     <section id="work" className="work-lusion">
@@ -69,19 +67,20 @@ export function WorkSection() {
       <div className="work-grid">
         {featuredProjects.map((project, index) => {
           const copy = work.projects[project.id];
+          const href = `/projects/${featuredSlug(project.id)}`;
           return (
             <article
               key={project.id}
               className={`work-card ${index % 2 === 1 ? "is-shift" : ""}`}
             >
-              <button type="button" className="work-frame" onClick={() => setOpen(project)}>
+              <TransitionLink href={href} className="work-frame" label={copy.title}>
                 <LandingReel
                   src={project.reel}
                   alt={copy.title}
                   liveLabel={work.liveScroll}
                   playing
                 />
-              </button>
+              </TransitionLink>
               <p className="micro-tags">{project.tags}</p>
               <div className="work-meta">
                 <SplitReveal as="h3" text={copy.title} />
@@ -91,7 +90,7 @@ export function WorkSection() {
         })}
       </div>
       <div className="work-cta">
-        <MagneticPill tone="see" onClick={() => document.getElementById("archive")?.scrollIntoView({ block: "start" })}>
+        <MagneticPill tone="see" onClick={() => navigate("/projects", work.seeAll)}>
           {work.seeAll}
         </MagneticPill>
       </div>
@@ -107,7 +106,6 @@ export function WorkSection() {
           ))}
         </ul>
       </div>
-      <CaseDrawer project={open} onClose={() => setOpen(null)} />
     </section>
   );
 }
@@ -255,29 +253,6 @@ export function ContactSection() {
           >
             ↑
           </button>
-        </div>
-      </section>
-      <section id="next-page" className="next-page">
-        <p className="micro-tags">{copy.nextKicker}</p>
-        <h2>{copy.nextTitle}</h2>
-        <div className="next-progress" aria-hidden="true">
-          <i />
-          <span>→</span>
-        </div>
-        <div className="next-actions">
-          <button type="button" onClick={() => document.getElementById("work")?.scrollIntoView({ block: "start" })}>
-            {copy.nextProjects}
-          </button>
-          <a href={locale === "fa" ? resumes.fa : resumes.en} target="_blank" rel="noreferrer">
-            {copy.nextResume}
-          </a>
-        </div>
-        <div className="next-crosses" aria-hidden="true">
-          <span>+</span>
-          <span>+</span>
-          <span>+</span>
-          <span>+</span>
-          <span>+</span>
         </div>
       </section>
     </>

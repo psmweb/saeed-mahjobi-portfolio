@@ -4,6 +4,23 @@ All notable changes to this portfolio are documented here. The format follows Ke
 
 ## [Unreleased] - 2026-12-19
 
+Studio Retina 3D, NASA astronaut GLB, and a multi-route Lusion SPA with an in-app loading curtain. Native scroll only.
+
+### Added
+
+- `/models/astronaut.glb` is the NASA public-domain sculpted astronaut in the centerpiece, loaded with `GLTFLoader`. The procedural suit remains only as a WebGL/load fallback.
+- Shared studio environment lighting (`PMREMGenerator` + `RoomEnvironment`) and `ACESFilmicToneMapping` on the hero, centerpiece, tunnel, and cobalt canvases.
+- Real routes `/about`, `/projects`, `/projects/[slug]`, and `/contact`, with EN/FA copy and a persistent nav.
+- A Lusion-style loading curtain covers client-side route changes. Internal navigation never does a full browser reload.
+
+### Changed
+
+- All public WebGL canvases render at `Math.min(devicePixelRatio, 2)` with antialiasing. Jack pipes use 48 radial segments and rounded bevels. Cobalt ribbons use 160 tubular segments. Tunnel tubes and rings use higher segment counts, glow sprites, and GLSL energy beams.
+- Featured work cards and `SEE ALL PROJECTS` open the project archive. The home next-page band opens `/about`.
+- Locale persists in `localStorage` across routes. The preloader runs once per session.
+
+## [Unreleased] - 2026-12-19
+
 Astronaut, mountain valley, and volumetric tunnel upgrade on the Lusion walkthrough. Native scroll only.
 
 ### Added

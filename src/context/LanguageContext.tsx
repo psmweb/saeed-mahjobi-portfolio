@@ -23,6 +23,7 @@ type LanguageContextValue = {
 };
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
+const LOCALE_KEY = "psm-locale";
 
 function applyDocumentLocale(locale: Locale) {
   const dir = directionFor(locale);
@@ -30,6 +31,16 @@ function applyDocumentLocale(locale: Locale) {
   root.lang = locale;
   root.dir = dir;
   document.title = getDictionary(locale).meta.title;
+}
+
+function readStoredLocale(): Locale | null {
+  try {
+    const stored = window.localStorage.getItem(LOCALE_KEY);
+    if (stored === "en" || stored === "fa") return stored;
+  } catch {
+    return null;
+  }
+  return null;
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
@@ -40,6 +51,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const setLocale = useCallback((next: Locale) => {
     applyDocumentLocale(next);
     setLocaleState(next);
+    try {
+      window.localStorage.setItem(LOCALE_KEY, next);
+    } catch {
+      /* ignore quota / private mode */
+    }
   }, []);
 
   const toggleLocale = useCallback(() => {
@@ -47,8 +63,13 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, [locale, setLocale]);
 
   useEffect(() => {
+    const stored = readStoredLocale();
+    if (stored && stored !== locale) {
+      setLocale(stored);
+      return;
+    }
     applyDocumentLocale(locale);
-  }, [locale]);
+  }, [locale, setLocale]);
 
   const value = useMemo<LanguageContextValue>(
     () => ({

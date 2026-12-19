@@ -9,6 +9,14 @@ export function Preloader() {
   const [gone, setGone] = useState(false);
 
   useEffect(() => {
+    try {
+      if (sessionStorage.getItem("psm-preloaded") === "1") {
+        setGone(true);
+        return;
+      }
+    } catch {
+      /* ignore */
+    }
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const started = performance.now();
     const duration = reduced ? 180 : 1800;
@@ -21,7 +29,14 @@ export function Preloader() {
       if (t < 1) {
         raf = requestAnimationFrame(tick);
       } else {
-        goneTimer = window.setTimeout(() => setGone(true), reduced ? 40 : 120);
+        goneTimer = window.setTimeout(() => {
+          try {
+            sessionStorage.setItem("psm-preloaded", "1");
+          } catch {
+            /* ignore */
+          }
+          setGone(true);
+        }, reduced ? 40 : 120);
       }
     };
 

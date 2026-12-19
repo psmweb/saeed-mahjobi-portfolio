@@ -3,6 +3,8 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
 import * as THREE from "three";
+import { StudioEnvironment } from "@/components/lusion/StudioEnvironment";
+import { applyStudioRenderer, RETINA_DPR } from "@/lib/studioGl";
 
 type JackSpec = {
   position: [number, number, number];
@@ -60,16 +62,21 @@ function Pipe({
   return (
     <group rotation={rotation}>
       <mesh material={material}>
-        <cylinderGeometry args={[0.27, 0.27, 1.28, 22, 1, true]} />
+        <cylinderGeometry args={[0.27, 0.27, 1.22, 48, 1, true]} />
       </mesh>
       <mesh>
-        <cylinderGeometry args={[0.145, 0.145, 1.3, 16]} />
+        <cylinderGeometry args={[0.145, 0.145, 1.3, 32]} />
         <meshStandardMaterial color="#07080c" roughness={0.55} metalness={0.1} />
       </mesh>
-      {[0.64, -0.64].map((y) => (
-        <mesh key={y} position={[0, y, 0]} rotation={[Math.PI / 2, 0, 0]} material={material}>
-          <ringGeometry args={[0.145, 0.27, 22]} />
-        </mesh>
+      {[0.61, -0.61].map((y) => (
+        <group key={y}>
+          <mesh position={[0, y, 0]} rotation={[Math.PI / 2, 0, 0]} material={material}>
+            <ringGeometry args={[0.145, 0.27, 48]} />
+          </mesh>
+          <mesh position={[0, y, 0]} rotation={[Math.PI / 2, 0, 0]} material={material}>
+            <torusGeometry args={[0.207, 0.063, 16, 48]} />
+          </mesh>
+        </group>
       ))}
     </group>
   );
@@ -96,6 +103,7 @@ function Jack({
         iridescence: spec.color === "#F2F4F8" ? 0.18 : 0.05,
         iridescenceIOR: 1.3,
         transmission: 0,
+        envMapIntensity: 1.35,
         side: THREE.DoubleSide,
       }),
     [spec.color],
@@ -213,7 +221,7 @@ export function JackScene({ active, compact = false }: { active: boolean; compac
   return (
     <Canvas
       className="jack-canvas"
-      dpr={[1, 1.5]}
+      dpr={RETINA_DPR}
       frameloop={active && !reduced ? "always" : "demand"}
       camera={{
         fov: compact ? 42 : narrow ? 42 : 36,
@@ -228,8 +236,9 @@ export function JackScene({ active, compact = false }: { active: boolean; compac
         toneMapping: THREE.ACESFilmicToneMapping,
         toneMappingExposure: 1.08,
       }}
-      onCreated={({ gl }) => gl.setClearColor(compact ? "#000000" : "#3a3d46", compact ? 0 : 1)}
+      onCreated={({ gl }) => applyStudioRenderer(gl, compact ? "#000000" : "#3a3d46", compact, 1.08)}
     >
+      <StudioEnvironment intensity={1.2} />
       <hemisphereLight args={["#f4f6ff", "#1a1d28", 1.05]} />
       <directionalLight position={[-4.5, 6, 5]} intensity={2.4} color="#ffffff" />
       <directionalLight position={[5, -1.5, 3]} intensity={0.7} color="#9eb0ff" />

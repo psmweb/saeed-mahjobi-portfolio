@@ -129,6 +129,8 @@ export type SiteProjectCopy = {
   year: string;
   stack: string;
   body: string;
+  architecture: string;
+  impact: string;
 };
 
 export type SiteEraCopy = {
@@ -219,6 +221,37 @@ export type SiteCopy = {
     seeAll: string;
     projects: Record<string, SiteProjectCopy>;
   };
+  filters: {
+    all: string;
+    ai: string;
+    pos: string;
+    web: string;
+    legacy: string;
+  };
+  pages: {
+    aboutKicker: string;
+    aboutTitle: string;
+    aboutLead: string;
+    portraitAlt: string;
+    stackTitle: string;
+    stack: readonly string[];
+    studioTitle: string;
+    studioBody: string;
+    projectsKicker: string;
+    projectsTitle: string;
+    projectsLead: string;
+    caseKicker: string;
+    architecture: string;
+    impact: string;
+    nextProject: string;
+    contactKicker: string;
+    contactTitle: string;
+    contactLead: string;
+    scopeLabel: string;
+    scopes: readonly [string, string, string, string, string];
+    sendBrief: string;
+    resumeLead: string;
+  };
   about: {
     kicker: string;
     title: string;
@@ -268,5 +301,8 @@ export type SiteCopy = {
     nextTitle: string;
     nextProjects: string;
     nextResume: string;
+    nextAbout: string;
+    nextContact: string;
+    nextHome: string;
   };
 };

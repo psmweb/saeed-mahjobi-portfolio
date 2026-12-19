@@ -3,7 +3,9 @@
 import { Canvas, useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
+import { StudioEnvironment } from "@/components/lusion/StudioEnvironment";
 import { sectionProgress } from "@/components/lusion/useNativeScroll";
+import { applyStudioRenderer, RETINA_DPR } from "@/lib/studioGl";
 
 type RibbonSpec = {
   y: number;
@@ -24,8 +26,8 @@ const RIBBONS: RibbonSpec[] = [
 
 function makeCurve(spec: RibbonSpec) {
   const points: THREE.Vector3[] = [];
-  for (let i = 0; i <= 28; i += 1) {
-    const t = i / 28;
+  for (let i = 0; i <= 48; i += 1) {
+    const t = i / 48;
     const x = (t - 0.5) * 13.5;
     const wave = t * Math.PI * 2 * spec.turns + spec.phase;
     const y = spec.y + Math.sin(wave) * spec.amp;
@@ -43,6 +45,7 @@ function makeRibbonMaterial(spec: RibbonSpec) {
     clearcoat: 0.75,
     clearcoatRoughness: 0.1,
     transmission: 0,
+    envMapIntensity: 1.25,
   });
   material.onBeforeCompile = (shader) => {
     shader.uniforms.uTime = { value: 0 };
@@ -67,7 +70,7 @@ function makeRibbonMaterial(spec: RibbonSpec) {
 }
 
 function Ribbon({ spec }: { spec: RibbonSpec }) {
-  const geometry = useMemo(() => new THREE.TubeGeometry(makeCurve(spec), 96, spec.radius, 12, false), [spec]);
+  const geometry = useMemo(() => new THREE.TubeGeometry(makeCurve(spec), 160, spec.radius, 28, false), [spec]);
   const material = useMemo(() => makeRibbonMaterial(spec), [spec]);
 
   useEffect(
@@ -117,12 +120,19 @@ export function CobaltScene({ active }: { active: boolean }) {
   return (
     <Canvas
       className="cobalt-canvas"
-      dpr={[1, 1.5]}
+      dpr={RETINA_DPR}
       frameloop={active && !reduced ? "always" : "demand"}
       camera={{ fov: 40, near: 0.1, far: 40, position: [0, 0.2, 9.8] }}
-      gl={{ antialias: true, alpha: false, powerPreference: "high-performance" }}
-      onCreated={({ gl }) => gl.setClearColor("#162BFF", 1)}
+      gl={{
+        antialias: true,
+        alpha: false,
+        powerPreference: "high-performance",
+        toneMapping: THREE.ACESFilmicToneMapping,
+        toneMappingExposure: 1.06,
+      }}
+      onCreated={({ gl }) => applyStudioRenderer(gl, "#162BFF", false, 1.06)}
     >
+      <StudioEnvironment intensity={1.2} />
       <hemisphereLight args={["#ffffff", "#162BFF", 0.95]} />
       <directionalLight position={[-4, 5, 5]} intensity={2.4} color="#ffffff" />
       <directionalLight position={[4, -2, 3]} intensity={0.8} color="#dce6ff" />

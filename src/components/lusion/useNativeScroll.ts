@@ -44,6 +44,8 @@ function sectionHits(id: string, probe: number) {
 
 export function readNavTheme(): NavTheme {
   const probe = 72;
+  const pageTheme = document.querySelector("[data-nav-theme]")?.getAttribute("data-nav-theme");
+  if (pageTheme === "light" && !sectionHits("next-page", probe)) return "light";
   if (sectionHits("next-page", probe)) return "dark";
   if (sectionHits("cobalt", probe)) return "cobalt";
   if (sectionHits("tunnel", probe) || sectionHits("centerpiece", probe)) return "dark";

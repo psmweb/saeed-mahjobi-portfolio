@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Vazirmatn } from "next/font/google";
+import { SiteFrame } from "@/components/lusion/SiteFrame";
 import { LanguageProvider } from "@/context/LanguageContext";
 import "./globals.css";
 
@@ -44,7 +45,9 @@ export default function RootLayout({
   return (
     <html lang="en" dir="ltr" className={`${space.variable} ${vazir.variable}`}>
       <body className="antialiased">
-        <LanguageProvider>{children}</LanguageProvider>
+        <LanguageProvider>
+          <SiteFrame>{children}</SiteFrame>
+        </LanguageProvider>
       </body>
     </html>
   );

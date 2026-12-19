@@ -4,11 +4,11 @@ Onboarding for anyone changing the Saeed Mahjobi portfolio (`ONE COMMAND`). Read
 
 ## What this repo is
 
-A Next.js 15 App Router, React 19, TypeScript, Tailwind CSS single page. English is LTR. Persian is RTL (`Vazirmatn`). Name on the page: **Saeed Mahjobi** (`سعید محجوبی`). Languages: English (Fluent / Professional) and Persian (Native).
+A Next.js 15 App Router, React 19, TypeScript, Tailwind CSS bilingual studio site. English is LTR. Persian is RTL (`Vazirmatn`). Name on the page: **Saeed Mahjobi** (`سعید محجوبی`). Languages: English (Fluent / Professional) and Persian (Native). Public routes are `/`, `/about`, `/projects`, `/projects/[slug]`, and `/contact`.
 
 ## Live status
 
-**Current page (untagged).** The public route is a bilingual Lusion-faithful studio page: pale `000`→`100` preloader, section-aware nav, 3-card menu, right-edge pill scroll progress, jack WebGL hero on a centered dark-gray rounded stage, 2020→2026 journey, red `#E61E24` PLAY REEL with three mobile frames, featured landing reels, squiggle ideas transition, mountain-valley centerpiece with a detailed floating astronaut, Z-zoom headline and chromatic halo, 3-phase volumetric tunnel, cobalt liquid ribbons, white footer, and black next-page band. Scroll is native. Lenis is not mounted. Captures live in `public/assets/`. The older five-act scene files remain in the tree and are not mounted.
+**Current site (untagged).** The public experience is a bilingual Lusion-faithful studio SPA: pale `000`→`100` preloader once per session, persistent section-aware nav, 3-card menu, right-edge pill scroll progress, jack WebGL hero on a centered dark-gray rounded stage, 2020→2026 journey, red `#E61E24` PLAY REEL with three mobile frames, featured landing reels that open `/projects/[slug]`, squiggle ideas transition, mountain-valley centerpiece with NASA `Astronaut.glb`, Z-zoom headline and chromatic halo, 3-phase volumetric tunnel, cobalt liquid ribbons, white footer, and a black next-page band that client-navigates to the next route. Internal route changes stay inside the same SPA with a cobalt/obsidian loading curtain. Scroll is native. Lenis is not mounted. Captures live in `public/assets/`. The older five-act scene files remain in the tree and are not mounted.
 
 **v1.0.0 released.** The shipped scene is the approved v0.9.2 visual build: Act 2 archive screens and year scale, plus the Act 4 shipped spacing. No visual, copy, or layout change landed in v1.0.0. Act 4 peaks at 145 draw calls and Act 5 at 127. Both stay under 150. Evidence frames live in `docs/qa-screenshots/`. The release check, including Lighthouse, is in `docs/QA_REPORT.md`.
 
@@ -18,11 +18,12 @@ Phase 1 lengthens that show and lightens the venture plates. Scroll travel is `S
 
 ## Architecture and file map
 
-- `src/app/` — shell, fonts, tokens.
-- `src/components/lusion/` — public page: preloader, nav, 3-card menu, pill scroll progress, jack WebGL stage, red PLAY REEL, journey, work reels, ideas squiggle, mountain centerpiece with the articulated astronaut, 3-phase volumetric tunnel with holographic astronauts, cobalt ribbons, footer, next-page band.
-- `src/components/lusion/AstronautModel.tsx` — procedural astronaut from spheres, capsules, cylinders, and tori. Matte-white suit, glossy dark visor (`transmission: 0`), backpack, zero-g pose, mouse parallax. The tunnel reuses a merged low-poly hologram of the same figure.
-- `src/components/lusion/MountainTerrain.tsx` — displaced heightfield valley around the centerpiece astronaut.
-- `src/context/LanguageContext.tsx` — instant `en` / `fa` switch. Sets `lang` and `dir`.
+- `src/app/` — shell, fonts, tokens, and the five public routes.
+- `src/components/lusion/` — public site: persistent nav, SPA page-transition curtain, preloader, 3-card menu, pill scroll progress, jack WebGL stage, red PLAY REEL, journey, work reels, ideas squiggle, mountain centerpiece with the NASA astronaut GLB, 3-phase volumetric tunnel with holographic astronauts, cobalt ribbons, about/projects/contact pages, footer, next-page band.
+- `src/components/lusion/AstronautModel.tsx` — loads `/models/astronaut.glb` with `GLTFLoader`. Falls back to the procedural suit only if WebGL or the GLB load fails. The tunnel reuses a merged hologram silhouette.
+- `src/components/lusion/MountainTerrain.tsx` — 160×160 smooth-normal FBM valley around the centerpiece astronaut, with a moonlit horizon mist.
+- `src/components/lusion/PageTransition.tsx` — client-side route curtain. Internal links use `TransitionLink` or `navigate()`. No full-page reload.
+- `src/context/LanguageContext.tsx` — instant `en` / `fa` switch. Sets `lang` and `dir`. Persists the locale in `localStorage`.
 - `src/components/scene/acts/Act1Hero.tsx` — extruded Bebas Neue name, frameless portrait slot, and the storyteller gem.
 - `src/components/scene/acts/Act2Evolution.tsx` — extruded 2016, 2020, and 2026 with the archive screens and the 2026 stack.
 - `src/components/scene/acts/Act3Ventures.tsx` — six dark-glass venture slabs with scrolling UI textures.
