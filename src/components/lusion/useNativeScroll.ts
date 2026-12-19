@@ -33,24 +33,34 @@ export function sectionProgress(id: string) {
   return Math.min(1, Math.max(0, -rect.top / travel));
 }
 
-export type NavTheme = "light" | "dark" | "cobalt";
+export type NavTheme = "light" | "dark" | "cobalt" | "red";
+
+function sectionHits(id: string, probe: number) {
+  const node = document.getElementById(id);
+  if (!node) return false;
+  const rect = node.getBoundingClientRect();
+  return rect.top < probe && rect.bottom > probe;
+}
 
 export function readNavTheme(): NavTheme {
   const probe = 72;
-  const cobalt = document.getElementById("cobalt");
-  const tunnel = document.getElementById("tunnel");
-  const next = document.getElementById("next-page");
-  if (next) {
-    const rect = next.getBoundingClientRect();
-    if (rect.top < probe && rect.bottom > probe) return "dark";
-  }
-  if (cobalt) {
-    const rect = cobalt.getBoundingClientRect();
-    if (rect.top < probe && rect.bottom > probe) return "cobalt";
-  }
-  if (tunnel) {
-    const rect = tunnel.getBoundingClientRect();
-    if (rect.top < probe && rect.bottom > probe) return "dark";
+  if (sectionHits("next-page", probe)) return "dark";
+  if (sectionHits("cobalt", probe)) return "cobalt";
+  if (sectionHits("tunnel", probe) || sectionHits("centerpiece", probe)) return "dark";
+  if (sectionHits("reel", probe)) return "red";
+  return "light";
+}
+
+export function readProgressTone(): "light" | "invert" {
+  const probe = window.innerHeight * 0.5;
+  if (
+    sectionHits("reel", probe) ||
+    sectionHits("centerpiece", probe) ||
+    sectionHits("tunnel", probe) ||
+    sectionHits("cobalt", probe) ||
+    sectionHits("next-page", probe)
+  ) {
+    return "invert";
   }
   return "light";
 }

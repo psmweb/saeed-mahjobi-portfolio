@@ -8,7 +8,7 @@ A Next.js 15 App Router, React 19, TypeScript, Tailwind CSS single page. English
 
 ## Live status
 
-**Current page (untagged).** The public route is a bilingual Lusion-faithful studio page: pale `000`→`100` preloader, section-aware nav, 3-card menu, jack WebGL hero with damped pointer follow, 2020→2026 journey, PLAY REEL landing stage, featured landing reels, dark grid tunnel, cobalt ring flight, white footer, and black next-page band. Scroll is native. Lenis is not mounted. Captures live in `public/assets/`. The older five-act scene files remain in the tree and are not mounted.
+**Current page (untagged).** The public route is a bilingual Lusion-faithful studio page: pale `000`→`100` preloader, section-aware nav, 3-card menu, right-edge pill scroll progress, jack WebGL hero on a centered dark-gray rounded stage, 2020→2026 journey, red `#E61E24` PLAY REEL with three mobile frames, featured landing reels, squiggle ideas transition, pitch-black centerpiece with Z-zoom headline and chromatic halo, 3-phase dark tunnel, cobalt liquid ribbons, white footer, and black next-page band. Scroll is native. Lenis is not mounted. Captures live in `public/assets/`. The older five-act scene files remain in the tree and are not mounted.
 
 **v1.0.0 released.** The shipped scene is the approved v0.9.2 visual build: Act 2 archive screens and year scale, plus the Act 4 shipped spacing. No visual, copy, or layout change landed in v1.0.0. Act 4 peaks at 145 draw calls and Act 5 at 127. Both stay under 150. Evidence frames live in `docs/qa-screenshots/`. The release check, including Lighthouse, is in `docs/QA_REPORT.md`.
 
@@ -19,7 +19,7 @@ Phase 1 lengthens that show and lightens the venture plates. Scroll travel is `S
 ## Architecture and file map
 
 - `src/app/` — shell, fonts, tokens.
-- `src/components/lusion/` — public page: preloader, nav, 3-card menu, jack WebGL stage, PLAY REEL, journey, work reels, grid tunnel, cobalt rings, footer, next-page band.
+- `src/components/lusion/` — public page: preloader, nav, 3-card menu, pill scroll progress, jack WebGL stage, red PLAY REEL, journey, work reels, ideas squiggle, black centerpiece, 3-phase tunnel, cobalt ribbons, footer, next-page band.
 - `src/context/LanguageContext.tsx` — instant `en` / `fa` switch. Sets `lang` and `dir`.
 - `src/components/scene/acts/Act1Hero.tsx` — extruded Bebas Neue name, frameless portrait slot, and the storyteller gem.
 - `src/components/scene/acts/Act2Evolution.tsx` — extruded 2016, 2020, and 2026 with the archive screens and the 2026 stack.

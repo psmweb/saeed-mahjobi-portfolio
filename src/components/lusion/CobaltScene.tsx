@@ -1,142 +1,132 @@
 "use client";
 
 import { Canvas, useFrame } from "@react-three/fiber";
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { sectionProgress } from "@/components/lusion/useNativeScroll";
 
-const SHARD_VERT = `
-varying vec3 vNormal;
-varying vec3 vView;
-void main() {
-  vec4 world = modelMatrix * vec4(position, 1.0);
-  vNormal = normalize(mat3(modelMatrix) * normal);
-  vView = normalize(cameraPosition - world.xyz);
-  gl_Position = projectionMatrix * viewMatrix * world;
+type RibbonSpec = {
+  y: number;
+  z: number;
+  amp: number;
+  radius: number;
+  phase: number;
+  turns: number;
+};
+
+const RIBBONS: RibbonSpec[] = [
+  { y: 0.55, z: 0.2, amp: 1.15, radius: 0.22, phase: 0.2, turns: 1.6 },
+  { y: -0.35, z: -0.6, amp: 1.35, radius: 0.28, phase: 1.3, turns: 1.9 },
+  { y: 1.15, z: -1.1, amp: 0.95, radius: 0.18, phase: 2.4, turns: 1.4 },
+  { y: -1.25, z: 0.5, amp: 1.05, radius: 0.24, phase: 0.7, turns: 2.1 },
+  { y: 0.1, z: -1.8, amp: 1.45, radius: 0.2, phase: 3.2, turns: 1.7 },
+];
+
+function makeCurve(spec: RibbonSpec) {
+  const points: THREE.Vector3[] = [];
+  for (let i = 0; i <= 28; i += 1) {
+    const t = i / 28;
+    const x = (t - 0.5) * 13.5;
+    const wave = t * Math.PI * 2 * spec.turns + spec.phase;
+    const y = spec.y + Math.sin(wave) * spec.amp;
+    const z = spec.z + Math.cos(wave * 0.85) * 1.15;
+    points.push(new THREE.Vector3(x, y, z));
+  }
+  return new THREE.CatmullRomCurve3(points);
 }
-`;
 
-const SHARD_FRAG = `
-varying vec3 vNormal;
-varying vec3 vView;
-uniform float uTime;
-void main() {
-  float fres = pow(1.0 - abs(dot(normalize(vNormal), normalize(vView))), 2.1);
-  vec3 irid = 0.5 + 0.5 * cos(vec3(0.2, 2.1, 4.2) + fres * 6.4 + uTime);
-  vec3 col = mix(vec3(0.82, 0.88, 1.0), irid, 0.58) + fres * 0.42;
-  gl_FragColor = vec4(col, 0.78);
+function makeRibbonMaterial(spec: RibbonSpec) {
+  const material = new THREE.MeshPhysicalMaterial({
+    color: "#ffffff",
+    roughness: 0.16,
+    metalness: 0.06,
+    clearcoat: 0.75,
+    clearcoatRoughness: 0.1,
+    transmission: 0,
+  });
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.uTime = { value: 0 };
+    shader.uniforms.uPhase = { value: spec.phase };
+    shader.vertexShader = shader.vertexShader
+      .replace(
+        "#include <common>",
+        `#include <common>
+         uniform float uTime;
+         uniform float uPhase;`,
+      )
+      .replace(
+        "#include <begin_vertex>",
+        `#include <begin_vertex>
+         transformed.y += sin(transformed.x * 0.55 + uTime * 0.7 + uPhase) * 0.16;
+         transformed.z += cos(transformed.x * 0.42 + uTime * 0.55 + uPhase) * 0.12;`,
+      );
+    material.userData.shader = shader;
+  };
+  material.customProgramCacheKey = () => `cobalt-ribbon-${spec.phase}`;
+  return material;
 }
-`;
 
-function Rings() {
-  const tunnel = useRef<THREE.Group>(null);
-  const shards = useRef<THREE.Group>(null);
-  const uniforms = useMemo(() => ({ uTime: { value: 0 } }), []);
-  const shardMat = useMemo(
-    () =>
-      new THREE.ShaderMaterial({
-        uniforms,
-        vertexShader: SHARD_VERT,
-        fragmentShader: SHARD_FRAG,
-        transparent: true,
-        side: THREE.DoubleSide,
-      }),
-    [uniforms],
+function Ribbon({ spec }: { spec: RibbonSpec }) {
+  const geometry = useMemo(() => new THREE.TubeGeometry(makeCurve(spec), 96, spec.radius, 12, false), [spec]);
+  const material = useMemo(() => makeRibbonMaterial(spec), [spec]);
+
+  useEffect(
+    () => () => {
+      geometry.dispose();
+      material.dispose();
+    },
+    [geometry, material],
   );
 
-  const rings = useMemo(
-    () =>
-      Array.from({ length: 18 }, (_, index) => ({
-        z: -index * 1.85,
-        radius: 1.55 + (index % 5) * 0.42,
-        oval: index % 2 === 0,
-      })),
-    [],
-  );
+  useFrame(({ clock }) => {
+    const shader = material.userData.shader as { uniforms: { uTime: { value: number } } } | undefined;
+    if (shader) shader.uniforms.uTime.value = clock.elapsedTime;
+  });
 
-  const shardSpecs = useMemo(
-    () =>
-      Array.from({ length: 16 }, (_, index) => ({
-        angle: index * 0.72,
-        radius: 1.15 + (index % 4) * 0.28,
-        z: -index * 0.7,
-        spin: 0.18 + (index % 5) * 0.04,
-        scale: 0.26 + (index % 5) * 0.07,
-      })),
-    [],
-  );
+  return <mesh geometry={geometry} material={material} />;
+}
+
+function RibbonWorld({ reduced }: { reduced: boolean }) {
+  const group = useRef<THREE.Group>(null);
 
   useFrame(({ clock, camera }, dt) => {
     const progress = sectionProgress("cobalt");
-    uniforms.uTime.value = clock.elapsedTime;
-    const targetZ = 9.2 - progress * 24;
-    camera.position.z = THREE.MathUtils.damp(camera.position.z, targetZ, 6.2, dt);
-    camera.position.x = THREE.MathUtils.damp(camera.position.x, Math.sin(progress * Math.PI) * 0.28, 4, dt);
-    camera.lookAt(0, 0, camera.position.z - 8);
-    if (tunnel.current) {
-      tunnel.current.rotation.z = progress * 0.85;
-    }
-    if (shards.current) {
-      shards.current.children.forEach((child, index) => {
-        const spec = shardSpecs[index];
-        const orbit = spec.angle + clock.elapsedTime * spec.spin + progress * 1.8;
-        const radius = spec.radius * (1 + progress * 1.85);
-        child.position.x = Math.cos(orbit) * radius;
-        child.position.y = Math.sin(orbit * 0.92) * radius * 0.62;
-        child.position.z = camera.position.z - 4.2 + spec.z * 0.15;
-        child.rotation.x += dt * 0.4;
-        child.rotation.y += dt * 0.55;
-      });
+    camera.position.z = THREE.MathUtils.damp(camera.position.z, 9.8 - progress * 1.2, 4.2, dt);
+    camera.position.x = THREE.MathUtils.damp(camera.position.x, Math.sin(progress * Math.PI) * 0.4, 3.4, dt);
+    camera.position.y = THREE.MathUtils.damp(camera.position.y, 0.2, 3.4, dt);
+    camera.lookAt(0, 0, 0);
+    if (group.current && !reduced) {
+      group.current.rotation.z = Math.sin(clock.elapsedTime * 0.16) * 0.08;
+      group.current.rotation.y = progress * 0.35 + Math.sin(clock.elapsedTime * 0.12) * 0.06;
     }
   });
 
   return (
-    <>
-      <fog attach="fog" args={["#162BFF", 10, 32]} />
-      <group ref={tunnel}>
-        {rings.map((ring, index) => (
-          <mesh
-            key={`${ring.z}-${index}`}
-            position={[0, 0, ring.z]}
-            rotation={[0, 0, index * 0.12]}
-            scale={ring.oval ? [1.38, 0.74, 1] : [1, 1, 1]}
-          >
-            <torusGeometry args={[ring.radius, ring.oval ? 0.028 : 0.04, 10, 84]} />
-            <meshStandardMaterial
-              color="#ffffff"
-              emissive="#e8eeff"
-              emissiveIntensity={0.55}
-              roughness={0.22}
-              metalness={0.08}
-            />
-          </mesh>
-        ))}
-      </group>
-      <group ref={shards}>
-        {shardSpecs.map((spec, index) => (
-          <mesh key={index} material={shardMat} scale={spec.scale}>
-            <octahedronGeometry args={[1, 0]} />
-          </mesh>
-        ))}
-      </group>
-      <pointLight position={[0, 0, 4]} intensity={26} color="#ffffff" />
-      <pointLight position={[2.4, -1.2, -6]} intensity={12} color="#9eb6ff" />
-      <ambientLight intensity={0.62} color="#9db0ff" />
-    </>
+    <group ref={group}>
+      {RIBBONS.map((spec) => (
+        <Ribbon key={spec.phase} spec={spec} />
+      ))}
+    </group>
   );
 }
 
 export function CobaltScene({ active }: { active: boolean }) {
+  const reduced =
+    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   return (
     <Canvas
       className="cobalt-canvas"
       dpr={[1, 1.5]}
-      frameloop={active ? "always" : "demand"}
-      camera={{ fov: 48, near: 0.1, far: 50, position: [0, 0, 9.2] }}
+      frameloop={active && !reduced ? "always" : "demand"}
+      camera={{ fov: 40, near: 0.1, far: 40, position: [0, 0.2, 9.8] }}
       gl={{ antialias: true, alpha: false, powerPreference: "high-performance" }}
       onCreated={({ gl }) => gl.setClearColor("#162BFF", 1)}
     >
-      <Rings />
+      <hemisphereLight args={["#ffffff", "#162BFF", 0.95]} />
+      <directionalLight position={[-4, 5, 5]} intensity={2.4} color="#ffffff" />
+      <directionalLight position={[4, -2, 3]} intensity={0.8} color="#dce6ff" />
+      <RibbonWorld reduced={reduced || !active} />
     </Canvas>
   );
 }

@@ -320,8 +320,18 @@ export const en: Dictionary = {
       playWord: "PLAY",
       reelWord: "REEL",
     },
+    ideas: {
+      title: "Where Creative Ideas Become Real Systems",
+    },
+    centerpiece: {
+      kicker: "PSMWEB STUDIO",
+      title: "REAL SYSTEMS, SHIPPED",
+    },
+    progress: {
+      label: "Page scroll progress",
+    },
     work: {
-      kicker: "A SELECTION OF LIVE PRODUCTS, SHOP SYSTEMS, AND STUDIO SITES.",
+      kicker: "CONCEPT • WEB • AI • POS",
       title: "Featured Work",
       lead: "A selection of live products, shop systems, and studio sites. Each frame walks the landing page from top to bottom.",
       open: "Open case",
@@ -332,7 +342,7 @@ export const en: Dictionary = {
       liveScroll: "LIVE SCROLL",
       archive: "Archive / More Ventures",
       archiveLead: "Earlier desks, studio builds, and the media channel.",
-      seeAll: "SEE ALL PROJECTS",
+      seeAll: "• SEE ALL PROJECTS",
       projects: {
         mikham: {
           title: "Mikham + Miara",

@@ -91,11 +91,11 @@ export function WorkSection() {
         })}
       </div>
       <div className="work-cta">
-        <MagneticPill tone="light" onClick={() => document.getElementById("contact")?.scrollIntoView({ block: "start" })}>
+        <MagneticPill tone="see" onClick={() => document.getElementById("archive")?.scrollIntoView({ block: "start" })}>
           {work.seeAll}
         </MagneticPill>
       </div>
-      <div className="archive-row">
+      <div id="archive" className="archive-row">
         <p className="micro-tags">{work.archive}</p>
         <p className="lead">{work.archiveLead}</p>
         <ul>

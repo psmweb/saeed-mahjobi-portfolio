@@ -4,6 +4,25 @@ All notable changes to this portfolio are documented here. The format follows Ke
 
 ## [Unreleased] - 2026-12-19
 
+Lusion walkthrough completion: right-edge pill progress, centered jack stage, red three-frame PLAY REEL, ideas squiggle, black centerpiece zoom, 3-phase tunnel, and cobalt liquid ribbons. Native scroll only.
+
+### Added
+
+- A right-edge vertical pill tracks `window.scrollY` and inverts on red, black, cobalt, and next-page bands.
+- The showreel is a full-viewport `#E61E24` stage with three auto-scrolling mobile frames, giant `PLAY` / `REEL` type, and a circular play control. Click opens a lightbox switcher.
+- Featured Work is followed by “Where Creative Ideas Become Real Systems” and a cobalt squiggle whose `stroke-dashoffset` follows scroll.
+- A pitch-black centerpiece holds a mouse-reactive visor orb, a headline that scales with native scroll, and an expanding chromatic halo.
+- The dark tunnel now runs three scroll phases: white structural grid, cyan/orange data tunnel, then a pink/red/blue star web with speed streaks.
+- The cobalt chapter is solid `#162BFF` with white liquid ribbon waves.
+
+### Changed
+
+- Hero jacks stay glossy white, cobalt, and black plastic with `transmission: 0`. Canvas `dpr` stays capped at `[1, 1.5]`.
+- Pill buttons lift on magnetic hover. `SEE ALL PROJECTS` is a white pill with hover fill.
+- Scroll stays native. Lenis, transmission materials, and SVG `feTurbulence` stay off the public route.
+
+## [Unreleased] - 2026-12-19
+
 Pixel-faithful Lusion homepage rebuild: pale preloader, 3-card menu, jack hero, PLAY REEL, featured landing reels, dark grid tunnel, cobalt ring flight, and the black next-page band. Native scroll only.
 
 ### Changed

@@ -4,7 +4,7 @@ import { useRef, type ButtonHTMLAttributes, type PointerEvent, type ReactNode } 
 
 type MagneticPillProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   children: ReactNode;
-  tone?: "talk" | "menu" | "blue" | "light" | "dark" | "lang";
+  tone?: "talk" | "menu" | "blue" | "light" | "dark" | "lang" | "see";
 };
 
 export function MagneticPill({
@@ -23,7 +23,7 @@ export function MagneticPill({
     const rect = node.getBoundingClientRect();
     const x = event.clientX - rect.left - rect.width / 2;
     const y = event.clientY - rect.top - rect.height / 2;
-    node.style.transform = `translate3d(${x * 0.18}px, ${y * 0.22}px, 0)`;
+    node.style.transform = `translate3d(${x * 0.18}px, ${y * 0.22 - 3}px, 0)`;
   };
 
   const onLeave = () => {
