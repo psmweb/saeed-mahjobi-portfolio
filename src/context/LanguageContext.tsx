@@ -67,7 +67,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       <div
         dir={dir}
         lang={locale}
-        className={dir === "rtl" ? "overflow-x-clip font-fa" : "overflow-x-clip font-sans"}
+        className={dir === "rtl" ? "font-fa" : "font-sans"}
       >
         {children}
       </div>

@@ -1,6 +1,6 @@
 # Saeed Mahjobi — ONE COMMAND
 
-A single-page bilingual portfolio. English reads left to right. Persian reads right to left in Vazirmatn. Scroll moves through a hero, the evolution journey, full-page project reels, and contact.
+A single-page bilingual portfolio. English reads left to right. Persian reads right to left in Vazirmatn. Native scroll moves through a 3D studio hero, the 2020→2026 journey, full-page project reels, and contact.
 
 # سعید محجوبی — ONE COMMAND
 

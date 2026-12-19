@@ -146,6 +146,9 @@ export type SiteCopy = {
     contact: string;
     cv: string;
     menu: string;
+    talk: string;
+    close: string;
+    resume: string;
   };
   hero: {
     kicker: string;
@@ -165,6 +168,11 @@ export type SiteCopy = {
     live: string;
     mikhamCaption: string;
     mikhamMeta: string;
+    headline: string;
+    headlineAccent: string;
+    aboutPath: string;
+    seeAll: string;
+    loading: string;
   };
   journey: {
     kicker: string;
@@ -183,6 +191,9 @@ export type SiteCopy = {
     close: string;
     pause: string;
     reel: string;
+    liveScroll: string;
+    archive: string;
+    archiveLead: string;
     projects: Record<string, SiteProjectCopy>;
   };
   about: {
