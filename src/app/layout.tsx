@@ -42,22 +42,22 @@ const vazir = Vazirmatn({
 });
 
 const description =
-  "Bilingual portfolio of Saeed Mahjobi. Six active products, a 2020 archive, and five humanoid agent rigs.";
+  "Bilingual portfolio of Saeed Mahjobi. From hand-coded pages in 2020 to AI-native ventures and offline-first software.";
 
 const portraitReady = existsSync(path.join(process.cwd(), "public/portrait/saeed.png"));
 
 export const metadata: Metadata = {
-  title: "Saeed Mahjobi — ONE COMMAND",
+  title: "Saeed Mahjobi — Interactive portfolio",
   description,
   openGraph: {
-    title: "Saeed Mahjobi — ONE COMMAND",
+    title: "Saeed Mahjobi — Interactive portfolio",
     description,
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary",
-    title: "Saeed Mahjobi — ONE COMMAND",
+    title: "Saeed Mahjobi — Interactive portfolio",
     description,
   },
 };

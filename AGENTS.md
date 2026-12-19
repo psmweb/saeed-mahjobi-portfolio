@@ -8,6 +8,8 @@ A Next.js 15 App Router, React 19, TypeScript, Tailwind CSS single page. English
 
 ## Live status
 
+**Current page (untagged).** The public route is a four-act bilingual gallery: hero, evolution journey, full-page project reels, and contact. Captures live in `public/assets/`. The older five-act scene files remain in the tree and are not mounted.
+
 **v1.0.0 released.** The shipped scene is the approved v0.9.2 visual build: Act 2 archive screens and year scale, plus the Act 4 shipped spacing. No visual, copy, or layout change landed in v1.0.0. Act 4 peaks at 145 draw calls and Act 5 at 127. Both stay under 150. Evidence frames live in `docs/qa-screenshots/`. The release check, including Lighthouse, is in `docs/QA_REPORT.md`.
 
 v1.1.0 is the motion upgrade on that scene, in three untagged parts. v1.1.0-a adds the motion tokens, the damped scroll clock, and the cinematic camera curves. v1.1.0-b adds DOM micro-interactions: magnetic controls, card tilt, and split text reveals. Act 1 hero copy is not split, so the Bebas Neue lockup and the 52s hero entrance stay on the approved clock. v1.1.0-c adds the act handoff, the load-time performance tier, and a live reduced-motion path. Hold frames stay on the approved picture. Act 4 still peaks at 145 draw calls and Act 5 at 127.

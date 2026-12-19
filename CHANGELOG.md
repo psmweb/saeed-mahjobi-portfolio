@@ -2,6 +2,21 @@
 
 All notable changes to this portfolio are documented here. The format follows Keep a Changelog. Versions follow Semantic Versioning.
 
+## [Unreleased] - 2026-12-19
+
+Interactive four-act portfolio: hero, evolution journey, full-page project reels, and bilingual contact.
+
+### Added
+
+- Extracted portfolio captures live in `public/assets/`, with GPU-sized WebP copies in `public/assets/gpu/`.
+- The page is a WebGL gallery with Lenis scroll: hero, four eras from 2020 to late 2026, exhibition frames whose landing captures scroll from top to bottom, and contact.
+- English and Persian copy, including the `EN / FA` switch and `dir="rtl"`.
+
+### Changed
+
+- The public archive frame uses the Fitness Point crop. The uncleared legacy stitch is not shown.
+- Resume links stay `/resume/Saeed_Mahjobi_Resume_EN.pdf` and `/resume/Saeed_Mahjobi_Resume_FA.pdf`.
+
 ## [Unreleased] - 2026-11-28
 
 Phase 1, not tagged. Motion and performance on the v1.1.0 scene: a longer scroll on one clock, lighter venture plates, a soft heading reveal, and the approved editorial portrait.

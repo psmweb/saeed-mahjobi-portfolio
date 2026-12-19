@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/textures/:path*", headers: [immutableCache] },
       { source: "/images/:path*", headers: [immutableCache] },
+      { source: "/assets/:path*", headers: [immutableCache] },
     ];
   },
 };

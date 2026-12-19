@@ -1,6 +1,6 @@
 # Saeed Mahjobi — ONE COMMAND
 
-A single-page bilingual portfolio. English reads left to right. Persian reads right to left in Vazirmatn. Scroll plays a five-act story, from the command hero to the deploy finale.
+A single-page bilingual portfolio. English reads left to right. Persian reads right to left in Vazirmatn. Scroll moves through a hero, the evolution journey, full-page project reels, and contact.
 
 # سعید محجوبی — ONE COMMAND
 

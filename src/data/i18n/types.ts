@@ -120,4 +120,74 @@ export type Dictionary = {
     VentureStageCopy,
     VentureStageCopy,
   ];
+  site: SiteCopy;
+};
+
+export type SiteProjectCopy = {
+  title: string;
+  role: string;
+  year: string;
+  stack: string;
+  body: string;
+};
+
+export type SiteEraCopy = {
+  years: string;
+  title: string;
+  body: string;
+  items: readonly string[];
+};
+
+export type SiteCopy = {
+  nav: {
+    work: string;
+    journey: string;
+    about: string;
+    contact: string;
+    cv: string;
+    menu: string;
+  };
+  hero: {
+    kicker: string;
+    name: string;
+    alias: string;
+    thesis: string;
+    scroll: string;
+  };
+  journey: {
+    kicker: string;
+    title: string;
+    lead: string;
+    origin: string;
+    now: string;
+    eras: readonly [SiteEraCopy, SiteEraCopy, SiteEraCopy, SiteEraCopy];
+  };
+  work: {
+    kicker: string;
+    title: string;
+    lead: string;
+    open: string;
+    live: string;
+    close: string;
+    pause: string;
+    reel: string;
+    projects: Record<string, SiteProjectCopy>;
+  };
+  about: {
+    kicker: string;
+    title: string;
+    lead: string;
+    capabilities: readonly { title: string; body: string }[];
+  };
+  contact: {
+    kicker: string;
+    title: string;
+    lead: string;
+    email: string;
+    github: string;
+    mikham: string;
+    honar: string;
+    resumeEn: string;
+    resumeFa: string;
+  };
 };
