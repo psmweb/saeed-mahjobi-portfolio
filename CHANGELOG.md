@@ -11,6 +11,7 @@ Interactive four-act portfolio: hero, evolution journey, full-page project reels
 - Extracted portfolio captures live in `public/assets/`, with GPU-sized WebP copies in `public/assets/gpu/`.
 - The page is a WebGL gallery with Lenis scroll: hero, four eras from 2020 to late 2026, exhibition frames whose landing captures scroll from top to bottom, and contact.
 - English and Persian copy, including the `EN / FA` switch and `dir="rtl"`.
+- On desktop Persian, the hero portrait stays on the left and the name block sits on the right, with no overlap.
 
 ### Changed
 

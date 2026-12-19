@@ -232,16 +232,30 @@ html[dir="rtl"] .kicker {
   font-weight: 400;
 }
 
-html[dir="rtl"] .hero-copy {
-  max-width: min(26rem, 40vw);
-  margin-inline-start: 0;
-  margin-inline-end: auto;
-}
-
 html[dir="rtl"] .hero-name {
   max-width: 8ch;
   font-size: clamp(2.6rem, 7vw, 5.2rem);
   line-height: 1.05;
+}
+
+@media (min-width: 900px) {
+  html[dir="rtl"] .hero-act {
+    direction: ltr;
+    grid-template-columns: minmax(280px, 0.82fr) minmax(0, 1.18fr);
+    column-gap: clamp(2.5rem, 6vw, 5.5rem);
+    align-items: end;
+    padding-inline: clamp(1.5rem, 4vw, 3.5rem);
+  }
+
+  html[dir="rtl"] .hero-copy {
+    direction: rtl;
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: stretch;
+    max-width: 36rem;
+    margin: 0 0 1.5rem auto;
+    text-align: right;
+  }
 }
 
 .hero-alias {
@@ -268,10 +282,6 @@ html[dir="rtl"] .hero-name {
 }
 
 html[dir="rtl"] .hero-portrait-fa {
-  display: block;
-  position: absolute;
-  left: 3vw;
-  bottom: 0;
   pointer-events: none;
 }
 
@@ -279,6 +289,21 @@ html[dir="rtl"] .hero-portrait-fa img {
   display: block;
   height: min(78vh, 720px);
   width: auto;
+  max-width: 100%;
+}
+
+@media (min-width: 900px) {
+  html[dir="rtl"] .hero-portrait-fa {
+    display: flex;
+    position: relative;
+    left: auto;
+    bottom: auto;
+    grid-column: 1;
+    grid-row: 1;
+    align-items: flex-end;
+    justify-content: flex-start;
+    min-width: 0;
+  }
 }
 
 .journey-act {
@@ -294,7 +319,8 @@ html[dir="rtl"] .hero-portrait-fa img {
   padding: 5.4rem 1.25rem 1rem;
 }
 
-.journey-sticky {
+.journey-sticky,
+.work-sticky {
   background: #07090d;
 }
 
@@ -313,14 +339,31 @@ html[dir="rtl"] .hero-portrait-fa img {
 
 .journey-photos figure {
   margin: 0;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .journey-photos img {
+  display: block;
   width: 100%;
+  max-width: 100%;
   height: min(62vh, 520px);
-  object-fit: cover;
-  object-position: center top;
+  object-fit: contain;
+  object-position: center bottom;
+  background: #07090d;
   filter: grayscale(0.15) contrast(1.05);
+}
+
+.journey-copy,
+.work-head,
+.exhibit-meta {
+  min-width: 0;
+}
+
+html[dir="rtl"] .journey-copy,
+html[dir="rtl"] .work-head,
+html[dir="rtl"] .exhibit-meta {
+  text-align: right;
 }
 
 .journey-photos figcaption {
@@ -400,8 +443,8 @@ html[dir="rtl"] .hero-portrait-fa img {
 
 .exhibit-stage {
   display: grid;
-  grid-template-columns: 8rem minmax(0, 1fr) 8rem;
-  gap: 1rem;
+  grid-template-columns: 9.5rem minmax(0, 1fr) 9.5rem;
+  gap: 1.25rem;
   align-items: center;
 }
 
@@ -412,6 +455,8 @@ html[dir="rtl"] .hero-portrait-fa img {
   font: inherit;
   cursor: pointer;
   text-align: start;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .exhibit-frame {
@@ -632,6 +677,18 @@ html[dir="rtl"] .reel-progress {
   .hero-portrait-mobile {
     display: block;
     margin-top: 1.5rem;
+  }
+
+  html[dir="rtl"] .hero-act {
+    direction: rtl;
+    grid-template-columns: none;
+  }
+
+  html[dir="rtl"] .hero-copy {
+    grid-column: auto;
+    max-width: none;
+    margin: 0;
+    text-align: right;
   }
 
   html[dir="rtl"] .hero-portrait-fa {
