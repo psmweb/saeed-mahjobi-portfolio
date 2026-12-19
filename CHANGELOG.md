@@ -4,6 +4,21 @@ All notable changes to this portfolio are documented here. The format follows Ke
 
 ## [Unreleased] - 2026-12-19
 
+Astronaut, mountain valley, and volumetric tunnel upgrade on the Lusion walkthrough. Native scroll only.
+
+### Added
+
+- A detailed procedural 3D astronaut stands in the centerpiece: rounded helmet, glossy dark visor, life-support pack, articulated limbs, and a zero-gravity float with mouse parallax.
+- The centerpiece is a mountainous basalt valley around that astronaut, with fog, rim light, and scroll-depth camera travel.
+- Tunnel Phase B now flies past translucent cyan holographic astronaut silhouettes with Fresnel rim glow.
+
+### Changed
+
+- The dark tunnel is layered 3D architecture: emissive ribs, recessed circuit panels, pulsing nodes, neon rings, data streaks, shards, and a twisting star-web of glowing tubes. Thin wireframe lines and rectangular ghost planes are gone.
+- Scroll stays native. Canvas `dpr` stays `[1, 1.5]`. Suit and visor materials keep `transmission: 0`.
+
+## [Unreleased] - 2026-12-19
+
 Lusion walkthrough completion: right-edge pill progress, centered jack stage, red three-frame PLAY REEL, ideas squiggle, black centerpiece zoom, 3-phase tunnel, and cobalt liquid ribbons. Native scroll only.
 
 ### Added
