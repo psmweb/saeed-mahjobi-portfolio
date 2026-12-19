@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
-import { Bebas_Neue, JetBrains_Mono, Plus_Jakarta_Sans, Space_Grotesk, Vazirmatn } from "next/font/google";
+import { Bebas_Neue, JetBrains_Mono, Plus_Jakarta_Sans, Space_Grotesk, Syne, Vazirmatn } from "next/font/google";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { heroPortrait } from "@/data/portraits";
 import "./globals.css";
@@ -15,8 +15,15 @@ const jakarta = Plus_Jakarta_Sans({
 
 const space = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["500", "600"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-space",
+  display: "swap",
+});
+
+const syne = Syne({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-syne",
   display: "swap",
 });
 
@@ -36,7 +43,7 @@ const bebas = Bebas_Neue({
 
 const vazir = Vazirmatn({
   subsets: ["arabic", "latin"],
-  weight: ["400", "500", "600", "900"],
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
   variable: "--font-vazir",
   display: "swap",
 });
@@ -71,7 +78,7 @@ export default function RootLayout({
     <html
       lang="en"
       dir="ltr"
-      className={`${jakarta.variable} ${space.variable} ${jetbrains.variable} ${vazir.variable} ${bebas.variable}`}
+      className={`${jakarta.variable} ${space.variable} ${syne.variable} ${jetbrains.variable} ${vazir.variable} ${bebas.variable}`}
     >
       <body className="antialiased" data-portrait={portraitReady ? "ready" : "empty"}>
         <link

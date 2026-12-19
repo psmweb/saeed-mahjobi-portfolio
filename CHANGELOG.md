@@ -4,6 +4,16 @@ All notable changes to this portfolio are documented here. The format follows Ke
 
 ## [Unreleased] - 2026-12-19
 
+Kinetic Light art direction on the bilingual gallery: alabaster studio ground, cobalt, lime, and coral accents, and glossy WebGL forms.
+
+### Changed
+
+- The page uses the approved Kinetic Light palette, Vazirmatn and Syne display type, a frosted pill nav, and the bottom venture marquee.
+- The hero keeps the real editorial portrait, with Mikham and Yadaki Yar preview cards. Persian places the portrait on the left and the name on the right.
+- Journey, work reels, studio, and contact use the same light system. Landing reels still scroll from top to bottom and pause on hover.
+
+## [Unreleased] - 2026-12-19
+
 Interactive four-act portfolio: hero, evolution journey, full-page project reels, and bilingual contact.
 
 ### Added

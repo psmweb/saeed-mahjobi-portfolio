@@ -150,9 +150,21 @@ export type SiteCopy = {
   hero: {
     kicker: string;
     name: string;
+    nameLine1: string;
+    nameLine2: string;
     alias: string;
     thesis: string;
     scroll: string;
+    were: string;
+    became: string;
+    wereYear: string;
+    becameYear: string;
+    caption: string;
+    seeWork: string;
+    studio: string;
+    live: string;
+    mikhamCaption: string;
+    mikhamMeta: string;
   };
   journey: {
     kicker: string;

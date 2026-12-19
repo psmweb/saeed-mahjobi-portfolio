@@ -11,22 +11,77 @@ import { resumes } from "@/data/resumes";
 export function HeroSection() {
   const { dictionary, locale } = useLanguage();
   const hero = dictionary.site.hero;
+  const go = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
   return (
     <section id="hero" className="act hero-act">
+      <div className="hero-stage">
+        <div className="portrait-card">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={heroPortrait.src} alt={dictionary.brand.name} />
+          <figure className="preview-card preview-yadaki">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/assets/reel-yadaki.webp" alt="" />
+          </figure>
+          <figure className="preview-card preview-mikham">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/assets/reel-mikham.webp" alt="" />
+            <figcaption className="preview-caption">
+              <span>
+                <strong>{hero.mikhamCaption}</strong>
+                <small>{hero.mikhamMeta}</small>
+              </span>
+              <em>
+                <i />
+                {hero.live}
+              </em>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
       <div className="hero-copy">
-        <p className="kicker">{hero.kicker}</p>
-        <h1 className={locale === "en" ? "font-hero-display hero-name" : "hero-name"}>{hero.name}</h1>
-        <p className="hero-alias">{hero.alias}</p>
-        <p className="hero-thesis">{hero.thesis}</p>
-        <p className="scroll-invite">{hero.scroll}</p>
-      </div>
-      <div className="hero-portrait-mobile">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={heroPortrait.mobileSrc} alt={dictionary.brand.name} />
-      </div>
-      <div className="hero-portrait-fa">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={heroPortrait.src} alt={dictionary.brand.name} />
+        <p className="eyebrow">
+          <span className="eyebrow-dot" />
+          {hero.kicker}
+          <span className="webgl-pill">WEBGL · 3D</span>
+        </p>
+        <h1 className={locale === "en" ? "hero-name is-latin" : "hero-name"}>
+          <span>{hero.nameLine1}</span>
+          <span className="hero-name-swipe">
+            <span>{hero.nameLine2}</span>
+          </span>
+        </h1>
+        <div className="hero-meta">
+          <p className="hero-role">
+            <i />
+            {hero.alias}
+          </p>
+          <p className="hero-thesis">{hero.thesis}</p>
+        </div>
+        <div className="hero-evolution">
+          <div className="evo-block">
+            <strong>{hero.wereYear}</strong>
+            <span>{hero.were}</span>
+          </div>
+          <span className="evo-arrow" aria-hidden="true">
+            ←
+          </span>
+          <div className="evo-block is-now">
+            <strong>{hero.becameYear}</strong>
+            <span>{hero.became}</span>
+          </div>
+          <p className="evo-caption">{hero.caption}</p>
+        </div>
+        <div className="hero-cta">
+          <button type="button" className="btn-primary" onClick={() => go("work")}>
+            <span className="btn-knob">←</span>
+            {hero.seeWork}
+          </button>
+          <button type="button" className="btn-ghost" onClick={() => go("about")}>
+            {hero.studio}
+          </button>
+        </div>
       </div>
     </section>
   );
@@ -127,7 +182,7 @@ export function WorkSection() {
   }, [active]);
 
   return (
-    <section id="work" className="act work-act" style={{ height: `${exhibitProjects.length * 100}svh` }}>
+    <section id="work" className="act work-act" style={{ ["--work-travel" as string]: `${exhibitProjects.length * 100}svh` }}>
       <div className="work-sticky">
         <div className="work-head">
           <p className="kicker">{work.kicker}</p>
@@ -151,9 +206,11 @@ export function WorkSection() {
           >
             <ScrollReel src={project.reel!} alt={copy.title} paused={paused} />
             <div className="exhibit-meta">
-              <p className="kicker">
-                {copy.year} · {paused ? work.pause : work.reel}
+              <p className="live-badge">
+                <i />
+                {paused ? work.pause : dictionary.site.hero.live}
               </p>
+              <p className="kicker">{copy.year}</p>
               <h3>{copy.title}</h3>
               <p>{copy.role}</p>
               <p className="stack-line">{copy.stack}</p>
@@ -193,6 +250,15 @@ export function WorkSection() {
             );
           })}
         </div>
+        <ul className="project-pills">
+          {exhibitProjects.map((item, index) => (
+            <li key={item.id}>
+              <button type="button" className={index === active ? "is-on" : ""} onClick={() => setActive(index)}>
+                {work.projects[item.id].title}
+              </button>
+            </li>
+          ))}
+        </ul>
         <ul className="catalog-row">
           {catalogProjects.map((item) => (
             <li key={item.id}>

@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { AboutSection, ContactSection, HeroSection, JourneySection, WorkSection } from "./acts/StoryActs";
 import { GalleryScroll } from "./GalleryScroll";
+import { Marquee } from "./hud/Marquee";
 import { SiteNav } from "./hud/SiteNav";
 import { SceneBoundary, SceneLoading } from "./scene/SceneBoundary";
 
@@ -15,12 +16,14 @@ export function PortfolioShell() {
   return (
     <>
       <GalleryScroll />
-      <div className="pointer-events-none fixed inset-0 z-0">
+      <div className="scene-layer">
         <SceneBoundary>
           <GalleryCanvas />
         </SceneBoundary>
       </div>
+      <div className="paper-grain" aria-hidden="true" />
       <SiteNav />
+      <Marquee />
       <main className="relative z-10">
         <HeroSection />
         <JourneySection />
