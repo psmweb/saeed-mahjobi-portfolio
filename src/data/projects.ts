@@ -96,4 +96,7 @@ export const contact = {
   github: "https://github.com/psmweb",
   mikham: "https://mikham.me",
   honar: "https://honarmarket.com",
+  yadaki: "https://yadaki-go.vercel.app",
+  hadi: "https://hadi-groom-site.vercel.app",
+  youtube: "https://www.youtube.com/@RapHistorical",
 } as const;

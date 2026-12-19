@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
+import { SplitReveal } from "@/components/lusion/SplitLetters";
 import { useLanguage } from "@/context/LanguageContext";
 
 const JackScene = dynamic(() => import("./JackScene").then((mod) => mod.JackScene), {
@@ -27,6 +28,7 @@ export function HeroSection() {
 
   return (
     <section id="hero" className="hero-lusion">
+      <SplitReveal as="h1" className="hero-headline" text={dictionary.site.hero.headline} />
       <div ref={stageRef} className="hero-stage-lusion">
         <JackScene active={active} />
       </div>

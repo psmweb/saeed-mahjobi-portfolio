@@ -149,6 +149,11 @@ export type SiteCopy = {
     talk: string;
     close: string;
     resume: string;
+    home: string;
+    projects: string;
+    wordmark: string;
+    soundOn: string;
+    soundOff: string;
   };
   hero: {
     kicker: string;
@@ -180,7 +185,14 @@ export type SiteCopy = {
     lead: string;
     origin: string;
     now: string;
+    approach: string;
     eras: readonly [SiteEraCopy, SiteEraCopy, SiteEraCopy, SiteEraCopy];
+  };
+  reel: {
+    play: string;
+    pause: string;
+    playWord: string;
+    reelWord: string;
   };
   work: {
     kicker: string;
@@ -194,6 +206,7 @@ export type SiteCopy = {
     liveScroll: string;
     archive: string;
     archiveLead: string;
+    seeAll: string;
     projects: Record<string, SiteProjectCopy>;
   };
   about: {
@@ -201,6 +214,27 @@ export type SiteCopy = {
     title: string;
     lead: string;
     capabilities: readonly { title: string; body: string }[];
+  };
+  tunnel: {
+    kicker: string;
+    title: string;
+    milestones: readonly [
+      { year: string; label: string },
+      { year: string; label: string },
+      { year: string; label: string },
+      { year: string; label: string },
+    ];
+  };
+  cobalt: {
+    kicker: string;
+    title: string;
+  };
+  menu: {
+    resumeLead: string;
+    copy: string;
+    copied: string;
+    labs: string;
+    labsLead: string;
   };
   contact: {
     kicker: string;
@@ -212,5 +246,17 @@ export type SiteCopy = {
     honar: string;
     resumeEn: string;
     resumeFa: string;
+    continue: string;
+    locationLabel: string;
+    location: string;
+    socials: string;
+    youtube: string;
+    direct: string;
+    studio: string;
+    top: string;
+    nextKicker: string;
+    nextTitle: string;
+    nextProjects: string;
+    nextResume: string;
   };
 };
