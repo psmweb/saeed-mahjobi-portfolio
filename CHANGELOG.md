@@ -4,14 +4,14 @@ All notable changes to this portfolio are documented here. The format follows Ke
 
 ## [Unreleased] - 2026-12-19
 
-Lusion-style bilingual studio rebuild with native scroll, a lightweight jack WebGL hero, and landing-page reels.
+Pixel-faithful Lusion homepage rebuild: pale preloader, 3-card menu, jack hero, PLAY REEL, featured landing reels, dark grid tunnel, cobalt ring flight, and the black next-page band. Native scroll only.
 
 ### Changed
 
-- The public page uses the `#F0F1FA` studio ground, `#1A2FFB` electric blue, and `#08090E` contrast chapter.
-- Scroll is native. Lenis, the full-screen grain overlay, and transmission materials are not on the public route.
-- The hero is a rounded dark stage of glossy interlocking jacks. A 00→100 preloader curtains open, then unmounts.
-- Featured work is a two-column reel grid. Each card walks the real landing capture from top to bottom and pauses on hover.
+- The public page uses `#F4F4F2`, `#0D0E12`, `#050508`, and `#162BFF`. The preloader counts `000`→`100` on the pale ground and unmounts within about 2.2s.
+- The header swaps color by section. MENU opens three rounded cards: page links, resume and email, and PSMWEB LABS.
+- Hero jacks follow the pointer with damped inertia. The dark tunnel flies the camera through a perspective grid and shifts rim light to `#10E5B2`. The cobalt chapter flies through white rings while iridescent shards expand.
+- Scroll stays native. Lenis, transmission materials, and SVG `feTurbulence` stay off the public route.
 
 ## [Unreleased] - 2026-12-19
 

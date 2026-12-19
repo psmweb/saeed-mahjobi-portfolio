@@ -3,12 +3,14 @@
 import { HeroSection } from "@/components/lusion/HeroSection";
 import { LusionNav } from "@/components/lusion/LusionNav";
 import { Preloader } from "@/components/lusion/Preloader";
+import { ReelStage } from "@/components/lusion/ReelStage";
 import { ScrollParallax } from "@/components/lusion/ScrollParallax";
 import {
+  CobaltSection,
   ContactSection,
-  JourneySection,
   StatementSection,
-  StudioSection,
+  StudioAnchor,
+  TunnelSection,
   WorkSection,
 } from "@/components/lusion/StorySections";
 
@@ -21,9 +23,11 @@ export function LusionShell() {
       <main className="lusion-page">
         <HeroSection />
         <StatementSection />
-        <JourneySection />
+        <ReelStage />
         <WorkSection />
-        <StudioSection />
+        <TunnelSection />
+        <CobaltSection />
+        <StudioAnchor />
         <ContactSection />
       </main>
     </>
