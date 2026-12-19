@@ -22,7 +22,7 @@ const eslintConfig = [
     ],
   },
   {
-    files: ["src/components/scene/**/*.tsx"],
+    files: ["src/components/scene/**/*.tsx", "src/components/lusion/**/*.tsx"],
     rules: {
       "react/no-unknown-property": "off",
     },

@@ -4,6 +4,17 @@ All notable changes to this portfolio are documented here. The format follows Ke
 
 ## [Unreleased] - 2026-12-19
 
+Lusion-style bilingual studio rebuild with native scroll, a lightweight jack WebGL hero, and landing-page reels.
+
+### Changed
+
+- The public page uses the `#F0F1FA` studio ground, `#1A2FFB` electric blue, and `#08090E` contrast chapter.
+- Scroll is native. Lenis, the full-screen grain overlay, and transmission materials are not on the public route.
+- The hero is a rounded dark stage of glossy interlocking jacks. A 00→100 preloader curtains open, then unmounts.
+- Featured work is a two-column reel grid. Each card walks the real landing capture from top to bottom and pauses on hover.
+
+## [Unreleased] - 2026-12-19
+
 Kinetic Light art direction on the bilingual gallery: alabaster studio ground, cobalt, lime, and coral accents, and glossy WebGL forms.
 
 ### Changed

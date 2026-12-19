@@ -8,7 +8,7 @@ A Next.js 15 App Router, React 19, TypeScript, Tailwind CSS single page. English
 
 ## Live status
 
-**Current page (untagged).** The public route is a four-act bilingual gallery: hero, evolution journey, full-page project reels, and contact. Captures live in `public/assets/`. The older five-act scene files remain in the tree and are not mounted.
+**Current page (untagged).** The public route is a bilingual Lusion-style studio page: opening counter, dark rounded WebGL jack stage, 2020→2026 journey, featured landing reels, obsidian studio chapter, and electric-blue contact. Scroll is native. Lenis is not mounted. Captures live in `public/assets/`. The older five-act scene files remain in the tree and are not mounted.
 
 **v1.0.0 released.** The shipped scene is the approved v0.9.2 visual build: Act 2 archive screens and year scale, plus the Act 4 shipped spacing. No visual, copy, or layout change landed in v1.0.0. Act 4 peaks at 145 draw calls and Act 5 at 127. Both stay under 150. Evidence frames live in `docs/qa-screenshots/`. The release check, including Lighthouse, is in `docs/QA_REPORT.md`.
 
@@ -19,6 +19,7 @@ Phase 1 lengthens that show and lightens the venture plates. Scroll travel is `S
 ## Architecture and file map
 
 - `src/app/` — shell, fonts, tokens.
+- `src/components/lusion/` — public page: preloader, nav, jack WebGL stage, journey, work reels, studio, contact.
 - `src/context/LanguageContext.tsx` — instant `en` / `fa` switch. Sets `lang` and `dir`.
 - `src/components/scene/acts/Act1Hero.tsx` — extruded Bebas Neue name, frameless portrait slot, and the storyteller gem.
 - `src/components/scene/acts/Act2Evolution.tsx` — extruded 2016, 2020, and 2026 with the archive screens and the 2026 stack.
