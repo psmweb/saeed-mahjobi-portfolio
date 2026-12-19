@@ -977,8 +977,14 @@ html[dir="rtl"] .split-reveal .split-word {
   height: 100%;
 }
 
+.centerpiece-canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
 .centerpiece-fallback {
-  background: #000;
+  background: #05060a;
 }
 
 .center-halo {
